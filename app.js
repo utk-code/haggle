@@ -72,10 +72,16 @@ function createCard(entry) {
 
   if (entry.dataset) {
     const dataset = card.querySelector(".dataset");
-    const link = dataset.querySelector("a");
+    const link = dataset.querySelector(".dataset-link");
     link.href = entry.dataset.url;
     link.textContent = entry.dataset.label;
     dataset.querySelector(".dataset-note").textContent = entry.dataset.note;
+    if (entry.dataset.file) {
+      const downloadDataset = dataset.querySelector(".dataset-download");
+      downloadDataset.href = encodeURIComponent(entry.dataset.file);
+      downloadDataset.download = entry.dataset.file;
+      downloadDataset.hidden = false;
+    }
     dataset.hidden = false;
   }
 
@@ -129,6 +135,7 @@ function createCard(entry) {
   const searchText = [
     entry.id, String(entry.id).padStart(2, "0"), "practical", entry.title,
     entry.filename, entry.keywords, entry.dataset?.label, entry.dataset?.note,
+    entry.dataset?.file,
     entry.category === "ai" ? "AI search" : "machine learning",
   ].join(" ").toLowerCase();
 

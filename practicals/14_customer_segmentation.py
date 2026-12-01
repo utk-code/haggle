@@ -1,34 +1,77 @@
+# Customer Segmentation using Clustering
+
 import pandas as pd
-from sklearn.model_selection import train_test_split, cross_val_score
+from sklearn.model_selection import train_test_split, KFold
 from sklearn.preprocessing import StandardScaler
-from sklearn.cluster import KMeans
 from sklearn.mixture import GaussianMixture
-from sklearn.pipeline import make_pipeline
+from sklearn.cluster import Birch
 from sklearn.metrics import silhouette_score
 
-data = pd.read_csv("Mall_Customers.csv")
-X = data[["Annual Income (k$)", "Spending Score (1-100)"]]
-X_train, X_test = train_test_split(
-    X, test_size=0.2, random_state=42
+# Load dataset
+df = pd.read_csv("Mall_Customers.csv")
+
+# Select features
+features = df[["Annual Income (k$)", "Spending Score (1-100)"]]
+
+# Split dataset
+X_train_raw, X_test_raw = train_test_split(
+    features, test_size=0.2, random_state=42
 )
 
+# Data preprocessing
+scaler = StandardScaler()
+X_train = scaler.fit_transform(X_train_raw)
+X_test = scaler.transform(X_test_raw)
+X_scaled = scaler.transform(features)
 
-def score(model, X):
-    labels = model.predict(X)
-    return silhouette_score(model[0].transform(X), labels)
+# Model 1: Gaussian Mixture
+gmm = GaussianMixture(n_components=5, random_state=42)
+gmm.fit(X_train)
+gmm_pred = gmm.predict(X_test)
 
+# Model 2: Birch Clustering
+birch = Birch(n_clusters=5)
+birch.fit(X_train)
+birch_pred = birch.predict(X_test)
 
-models = [
-    KMeans(n_clusters=5, random_state=42, n_init=10),
-    GaussianMixture(n_components=5, random_state=42)
-]
-for algorithm in models:
-    model = make_pipeline(StandardScaler(), algorithm)
-    model.fit(X_train)
-    print("\n", algorithm.__class__.__name__)
-    print("Silhouette Score:", score(model, X))
-    print("Test Score:", score(model, X_test))
-    scores = cross_val_score(model, X_train, cv=5, scoring=score)
-    print("Cross Validation:", scores.mean())
-    data["Cluster"] = model.predict(X)
-    print(data.groupby("Cluster")[X.columns.tolist()].mean())
+# Evaluate models
+print("Gaussian Mixture Silhouette Score:",
+      silhouette_score(X_test, gmm_pred))
+
+print("Birch Silhouette Score:",
+      silhouette_score(X_test, birch_pred))
+
+# Identify customer segments (high income & high spending score = profitable)
+df["GMM_Cluster"] = gmm.predict(X_scaled)
+df["Birch_Cluster"] = birch.predict(X_scaled)
+
+print("\nGMM Cluster Summary:")
+print(df.groupby("GMM_Cluster")[["Annual Income (k$)", "Spending Score (1-100)"]].mean())
+
+print("\nBirch Cluster Summary:")
+print(df.groupby("Birch_Cluster")[["Annual Income (k$)", "Spending Score (1-100)"]].mean())
+
+# Cross Validation
+kf = KFold(n_splits=5, shuffle=True, random_state=42)
+
+gmm_scores = []
+birch_scores = []
+
+for train_index, test_index in kf.split(X_train_raw):
+    cv_scaler = StandardScaler()
+    x1 = cv_scaler.fit_transform(X_train_raw.iloc[train_index])
+    x2 = cv_scaler.transform(X_train_raw.iloc[test_index])
+
+    model1 = GaussianMixture(n_components=5, random_state=42)
+    model1.fit(x1)
+    pred1 = model1.predict(x2)
+    gmm_scores.append(silhouette_score(x2, pred1))
+
+    model2 = Birch(n_clusters=5)
+    model2.fit(x1)
+    pred2 = model2.predict(x2)
+    birch_scores.append(silhouette_score(x2, pred2))
+
+print("\nCross Validation Results")
+print("GMM Average Score:", sum(gmm_scores) / len(gmm_scores))
+print("Birch Average Score:", sum(birch_scores) / len(birch_scores))

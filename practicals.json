@@ -36,7 +36,8 @@
     "dataset": {
       "label": "SMS Spam Collection",
       "url": "https://www.kaggle.com/datasets/uciml/sms-spam-collection-dataset",
-      "note": "Use spam.csv."
+      "note": "Use spam.csv.",
+      "file": "spam.csv"
     }
   },
   {
@@ -48,7 +49,8 @@
     "dataset": {
       "label": "Loan Eligibility Prediction",
       "url": "https://www.kaggle.com/competitions/loan-eligibility-prediction/data",
-      "note": "Save the training CSV as train.csv."
+      "note": "Save the training CSV as train.csv.",
+      "file": "Loan Eligibility Prediction.csv"
     }
   },
   {
@@ -60,7 +62,8 @@
     "dataset": {
       "label": "Student Scores CSV",
       "url": "https://raw.githubusercontent.com/AdiPersonalWorks/Random/master/student_scores%20-%20student_scores.csv",
-      "note": "Save as student_scores.csv."
+      "note": "Save as student_scores.csv.",
+      "file": "student_scores - student_scores.csv"
     }
   },
   {
@@ -72,7 +75,8 @@
     "dataset": {
       "label": "Iris Species",
       "url": "https://www.kaggle.com/datasets/uciml/iris",
-      "note": "Use Iris.csv."
+      "note": "Use Iris.csv.",
+      "file": "Iris.csv"
     }
   },
   {
@@ -84,7 +88,8 @@
     "dataset": {
       "label": "Email Spam Classification",
       "url": "https://www.kaggle.com/datasets/balaka18/email-spam-classification-dataset-csv",
-      "note": "Use emails.csv."
+      "note": "Use emails.csv.",
+      "file": "emails.csv"
     }
   },
   {
@@ -115,21 +120,22 @@
   },
   {
     "id": 13,
-    "title": "Graph Colouring with Branch and Bound",
-    "filename": "13_graph_colouring_branch_and_bound.py",
+    "title": "N-Queens with Backtracking and Branch and Bound",
+    "filename": "13_n_queens_branch_and_bound.py",
     "category": "ai",
-    "keywords": "constraint satisfaction csp coloring backtracking minimum colors"
+    "keywords": "n queens constraint satisfaction csp backtracking branch and bound"
   },
   {
     "id": 14,
-    "title": "Customer Segmentation with K-Means and GMM",
+    "title": "Customer Segmentation with GMM and Birch",
     "filename": "14_customer_segmentation.py",
     "category": "ml",
-    "keywords": "Gaussian mixture cross validation clustering Mall_Customers.csv",
+    "keywords": "Gaussian mixture birch cross validation clustering Mall_Customers.csv",
     "dataset": {
       "label": "Mall Customers",
       "url": "https://www.kaggle.com/datasets/shwetabh123/mall-customers",
-      "note": "Use Mall_Customers.csv."
+      "note": "Use Mall_Customers.csv.",
+      "file": "Mall_Customers.csv"
     }
   }
 ]
