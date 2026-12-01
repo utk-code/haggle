@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Browse and copy 14 Python Programming Lab practicals for Semester 5, AI &amp; DS.">
+  <meta name="theme-color" content="#ffffff">
+  <title>Python Practicals</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#practicals">Skip to practicals</a>
+  <header class="topbar">
+    <button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-controls="sidebar">
+      <span aria-hidden="true"></span>
+    </button>
+    <a class="brand" href="#home">
+      <span class="brand-icon" aria-hidden="true">&gt;_</span>
+      <span>Kaggle<span class="brand-extension"> Practicals</span></span>
+    </a>
+    <div class="search">
+      <label class="sr-only" for="search">Search practicals</label>
+      <span class="icon icon-search" aria-hidden="true"></span>
+      <input id="search" type="search" placeholder="Search practicals…" autocomplete="off" disabled>
+    </div>
+  </header>
+  <aside class="sidebar" id="sidebar">
+    <nav aria-label="Main navigation">
+      <a href="#home"><span class="icon icon-home" aria-hidden="true"></span>Home</a>
+      <a href="#practicals" aria-current="location"><span class="icon icon-code" aria-hidden="true">‹›</span>Practicals</a>
+      <a href="#about"><span class="icon icon-info" aria-hidden="true">i</span>About</a>
+    </nav>
+  </aside>
+
+  <main id="home">
+    <div class="content">
+      <header class="intro">
+        <h1>Python Practicals</h1>
+        <p>14 practicals for the Python Programming Lab (Semester 5, AI &amp; DS).</p>
+      </header>
+
+      <section id="practicals" aria-labelledby="practicals-title">
+        <h2 class="sr-only" id="practicals-title">Practicals</h2>
+        <div class="filters" role="group" aria-label="Filter by topic">
+          <button type="button" data-category="all" aria-pressed="true" disabled>Practicals (14)</button>
+          <button type="button" data-category="ai" aria-pressed="false" disabled>AI &amp; search</button>
+          <button type="button" data-category="ml" aria-pressed="false" disabled>Machine learning</button>
+          <p class="sr-only" id="result-count" role="status">Loading practicals…</p>
+        </div>
+        <noscript><p class="notice">Enable JavaScript to browse the practicals.</p></noscript>
+        <div class="practical-list" id="practical-list"></div>
+        <p class="notice" id="empty-state" hidden>No practicals match your search. Try another title or topic.</p>
+        <p class="notice" id="load-error" hidden>The practicals could not load. Open the site through GitHub Pages or a local web server.</p>
+      </section>
+
+      <footer id="about">
+        <h2>About this library</h2>
+        <p>14 exercises for the Semester 5 Python Programming Lab. Each dropdown includes a downloadable <code>.py</code> file and a dataset link when the practical uses one.</p>
+      </footer>
+    </div>
+  </main>
+  <span class="sr-only" id="copy-status" role="status"></span>
+
+  <template id="practical-template">
+    <details class="practical">
+      <summary><span class="number"></span><span class="practical-title"></span><span class="chevron" aria-hidden="true"></span></summary>
+      <div class="code-panel">
+        <div class="code-toolbar">
+          <span class="filename"></span>
+          <div class="code-actions">
+            <a class="download" download><span class="icon icon-download" aria-hidden="true"></span>Download</a>
+            <button type="button" class="copy" disabled><span class="icon icon-copy" aria-hidden="true"></span><span class="copy-label">Copy code</span></button>
+          </div>
+        </div>
+        <div class="dataset" hidden>
+          <span class="dataset-label">Dataset</span>
+          <a target="_blank" rel="noopener noreferrer"></a>
+          <span class="dataset-note"></span>
+        </div>
+        <div class="code-scroll" tabindex="0" role="region" aria-label="Python source code">
+          <pre class="line-numbers" aria-hidden="true"></pre>
+          <pre class="source"><code></code></pre>
+        </div>
+        <p class="code-message" role="status" hidden></p>
+      </div>
+    </details>
+  </template>
+</body>
+</html>

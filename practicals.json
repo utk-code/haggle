@@ -1,0 +1,135 @@
+[
+  {
+    "id": 1,
+    "title": "Tic-Tac-Toe with Minimax",
+    "filename": "01_tic_tac_toe_minimax.py",
+    "category": "ai",
+    "keywords": "game search"
+  },
+  {
+    "id": 2,
+    "title": "A* Search with Manhattan and Euclidean Heuristics",
+    "filename": "02_astar_search.py",
+    "category": "ai",
+    "keywords": "pathfinding a star"
+  },
+  {
+    "id": 3,
+    "title": "Recursive DFS and BFS",
+    "filename": "03_bfs_dfs.py",
+    "category": "ai",
+    "keywords": "bfs dfs graph traversal"
+  },
+  {
+    "id": 4,
+    "title": "Map Colouring with Backtracking and MRV",
+    "filename": "04_map_colouring.py",
+    "category": "ai",
+    "keywords": "constraint satisfaction coloring"
+  },
+  {
+    "id": 5,
+    "title": "SMS Spam Detection with Naive Bayes",
+    "filename": "05_naive_bayes_spam_detection.py",
+    "category": "ml",
+    "keywords": "multinomial classification spam.csv",
+    "dataset": {
+      "label": "SMS Spam Collection",
+      "url": "https://www.kaggle.com/datasets/uciml/sms-spam-collection-dataset",
+      "note": "Use spam.csv."
+    }
+  },
+  {
+    "id": 6,
+    "title": "Loan Approval with a Decision Tree",
+    "filename": "06_decision_tree_loan_approval.py",
+    "category": "ml",
+    "keywords": "classification credit income",
+    "dataset": {
+      "label": "Loan Eligibility Prediction",
+      "url": "https://www.kaggle.com/competitions/loan-eligibility-prediction/data",
+      "note": "Save the training CSV as train.csv."
+    }
+  },
+  {
+    "id": 7,
+    "title": "Student Score Prediction with Linear Regression",
+    "filename": "07_linear_regression_exam_scores.py",
+    "category": "ml",
+    "keywords": "student study hours",
+    "dataset": {
+      "label": "Student Scores CSV",
+      "url": "https://raw.githubusercontent.com/AdiPersonalWorks/Random/master/student_scores%20-%20student_scores.csv",
+      "note": "Save as student_scores.csv."
+    }
+  },
+  {
+    "id": 8,
+    "title": "K-Means Clustering on the Iris Dataset",
+    "filename": "08_kmeans_iris_clustering.py",
+    "category": "ml",
+    "keywords": "unsupervised learning Iris.csv k means",
+    "dataset": {
+      "label": "Iris Species",
+      "url": "https://www.kaggle.com/datasets/uciml/iris",
+      "note": "Use Iris.csv."
+    }
+  },
+  {
+    "id": 9,
+    "title": "Email Spam Detection with KNN and SVM",
+    "filename": "09_knn_svm_email_spam.py",
+    "category": "ml",
+    "keywords": "classification support vector machine nearest neighbours emails.csv",
+    "dataset": {
+      "label": "Email Spam Classification",
+      "url": "https://www.kaggle.com/datasets/balaka18/email-spam-classification-dataset-csv",
+      "note": "Use emails.csv."
+    }
+  },
+  {
+    "id": 10,
+    "title": "Iris Classification with Boosting and Hard and Soft Voting",
+    "filename": "10_iris_ensemble_classification.py",
+    "category": "ml",
+    "keywords": "adaboost gradient boosting xgboost ensemble load_iris",
+    "dataset": {
+      "label": "Iris in scikit-learn",
+      "url": "https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_iris.html",
+      "note": "Built in. No CSV required."
+    }
+  },
+  {
+    "id": 11,
+    "title": "Keyword-Based and Intent-Based College Chatbot",
+    "filename": "11_college_faq_chatbot.py",
+    "category": "ai",
+    "keywords": "keywords intents"
+  },
+  {
+    "id": 12,
+    "title": "Alpha-Beta Tree Search",
+    "filename": "12_alpha_beta_pruning.py",
+    "category": "ai",
+    "keywords": "game tree search"
+  },
+  {
+    "id": 13,
+    "title": "Graph Colouring with Branch and Bound",
+    "filename": "13_graph_colouring_branch_and_bound.py",
+    "category": "ai",
+    "keywords": "constraint satisfaction csp coloring backtracking minimum colors"
+  },
+  {
+    "id": 14,
+    "title": "Customer Segmentation with K-Means and GMM",
+    "filename": "14_customer_segmentation.py",
+    "category": "ml",
+    "keywords": "Gaussian mixture cross validation clustering Mall_Customers.csv",
+    "dataset": {
+      "label": "Mall Customers",
+      "url": "https://www.kaggle.com/datasets/shwetabh123/mall-customers",
+      "note": "Use Mall_Customers.csv."
+    }
+  }
+]
