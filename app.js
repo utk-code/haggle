@@ -52,6 +52,47 @@ async function copyText(text) {
   }
 }
 
+async function loadCardSource(item) {
+  if (item.loaded || item.loading) return;
+  item.loading = true;
+  item.message.textContent = "Loading Python source…";
+  item.message.hidden = false;
+  try {
+    const response = await fetch(item.path);
+    if (!response.ok) throw new Error("Source unavailable");
+    const text = await response.text();
+    const lines = text.replace(/\r?\n$/, "").split("\n").length;
+    item.card.querySelector(".line-numbers").textContent = Array.from(
+      { length: lines }, (_, index) => index + 1
+    ).join("\n");
+    // The code and line numbers share a row count even when the file ends in a newline.
+    highlight(text.replace(/\r?\n$/, ""), item.output);
+    item.source = text;
+    item.loaded = true;
+    item.download.href = URL.createObjectURL(new Blob([text], { type: "text/x-python;charset=utf-8" }));
+    item.message.hidden = true;
+    item.codeArea.hidden = false;
+    item.copyButton.disabled = false;
+  } catch {
+    item.message.textContent = "Could not load the code. Reopen this practical to retry.";
+  } finally {
+    item.loading = false;
+  }
+}
+
+async function preloadDataset(item) {
+  if (!item.datasetDownload || !item.entry.dataset?.file || item.datasetLoaded) return;
+  try {
+    const response = await fetch(encodeURIComponent(item.entry.dataset.file));
+    if (!response.ok) return;
+    const blob = await response.blob();
+    item.datasetDownload.href = URL.createObjectURL(blob);
+    item.datasetLoaded = true;
+  } catch {
+    // Keep the relative file URL fallback if offline before preload finishes.
+  }
+}
+
 function createCard(entry) {
   const card = template.content.firstElementChild.cloneNode(true);
   const path = "practicals/" + encodeURIComponent(entry.filename);
@@ -61,8 +102,7 @@ function createCard(entry) {
   const output = card.querySelector("code");
   const message = card.querySelector(".code-message");
   const download = card.querySelector(".download");
-  let source;
-  let loading = false;
+  let datasetDownload = null;
   let resetTimer;
 
   card.setAttribute("name", "practicals");
@@ -80,42 +120,42 @@ function createCard(entry) {
     link.textContent = entry.dataset.label;
     dataset.querySelector(".dataset-note").textContent = entry.dataset.note;
     if (entry.dataset.file) {
-      const downloadDataset = dataset.querySelector(".dataset-download");
-      downloadDataset.href = encodeURIComponent(entry.dataset.file);
-      downloadDataset.download = entry.dataset.file;
-      downloadDataset.hidden = false;
+      datasetDownload = dataset.querySelector(".dataset-download");
+      datasetDownload.href = encodeURIComponent(entry.dataset.file);
+      datasetDownload.download = entry.dataset.file;
+      datasetDownload.hidden = false;
     }
     dataset.hidden = false;
   }
 
-  card.addEventListener("toggle", async () => {
-    if (!card.open || loading || source !== undefined) return;
-    loading = true;
-    message.textContent = "Loading Python source…";
-    message.hidden = false;
-    try {
-      const response = await fetch(path);
-      if (!response.ok) throw new Error("Source unavailable");
-      const text = await response.text();
-      const lines = text.replace(/\r?\n$/, "").split("\n").length;
-      card.querySelector(".line-numbers").textContent = Array.from(
-        { length: lines }, (_, index) => index + 1
-      ).join("\n");
-      // The code and line numbers share a row count even when the file ends in a newline.
-      highlight(text.replace(/\r?\n$/, ""), output);
-      source = text;
-      message.hidden = true;
-      codeArea.hidden = false;
-      copyButton.disabled = false;
-    } catch {
-      message.textContent = "Could not load the code. Reopen this practical to retry.";
-    } finally {
-      loading = false;
-    }
+  const item = {
+    card,
+    entry,
+    path,
+    copyButton,
+    codeArea,
+    output,
+    message,
+    download,
+    datasetDownload,
+    source: undefined,
+    loaded: false,
+    loading: false,
+    datasetLoaded: false,
+    searchText: [
+      entry.id, String(entry.id).padStart(2, "0"), "practical", entry.title,
+      entry.filename, entry.keywords, entry.dataset?.label, entry.dataset?.note,
+      entry.dataset?.file,
+      entry.category === "ai" ? "AI search" : "machine learning",
+    ].join(" ").toLowerCase(),
+  };
+
+  card.addEventListener("toggle", () => {
+    if (card.open && !item.loaded) loadCardSource(item);
   });
 
   copyButton.addEventListener("click", async () => {
-    const copied = await copyText(source);
+    const copied = await copyText(item.source);
     clearTimeout(resetTimer);
     if (copied) {
       copyLabel.textContent = "Copied";
@@ -135,14 +175,7 @@ function createCard(entry) {
     }, 2200);
   });
 
-  const searchText = [
-    entry.id, String(entry.id).padStart(2, "0"), "practical", entry.title,
-    entry.filename, entry.keywords, entry.dataset?.label, entry.dataset?.note,
-    entry.dataset?.file,
-    entry.category === "ai" ? "AI search" : "machine learning",
-  ].join(" ").toLowerCase();
-
-  return { card, entry, searchText };
+  return item;
 }
 
 function setCategory(nextCategory) {
@@ -226,6 +259,9 @@ async function init() {
   setupMenu();
   setNavigation();
   window.addEventListener("hashchange", setNavigation);
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("sw.js").catch(() => {});
+  }
   focusCards.forEach((card) => {
     card.addEventListener("click", () => {
       setCategory(card.dataset.focus);
@@ -248,6 +284,9 @@ async function init() {
       button.addEventListener("click", () => setCategory(button.dataset.category));
     });
     applyFilters();
+    // Preload all 14 scripts first, then all CSV datasets into Blob URLs for offline use.
+    await Promise.allSettled(cards.map(loadCardSource));
+    await Promise.allSettled(cards.map(preloadDataset));
   } catch {
     count.textContent = "";
     document.querySelector("#load-error").hidden = false;
