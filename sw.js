@@ -1,11 +1,12 @@
-const CACHE_NAME = "kaggle-practicals-v1";
+const CACHE_NAME = "kaggle-practicals-v2";
 const SHELL_ASSETS = [
   "./",
   "./index.html",
   "./styles.css",
   "./app.js",
   "./favicon.svg",
-  "./practicals.json"
+  "./practicals.json",
+  "./explanations.json"
 ];
 
 self.addEventListener("install", (event) => {

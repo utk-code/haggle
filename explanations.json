@@ -1,0 +1,2250 @@
+[
+  {
+    "id": 1,
+    "title": "Tic-Tac-Toe with Minimax",
+    "filename": "01_tic_tac_toe_minimax.py",
+    "lines": [
+      {
+        "line": 4,
+        "code": "board = [' '] * 9",
+        "text": "Creates an empty 3x3 board with 9 spaces."
+      },
+      {
+        "line": 7,
+        "code": "def display():",
+        "text": "Defines a function to print the current board."
+      },
+      {
+        "line": 8,
+        "code": "for i in range(0, 9, 3):",
+        "text": "Loops through the 3 rows in steps of 3."
+      },
+      {
+        "line": 9,
+        "code": "print(board[i], '|', board[i+1], '|', board[i+2])",
+        "text": "Prints one row with vertical bar separators."
+      },
+      {
+        "line": 10,
+        "code": "if i < 6:",
+        "text": "Checks if this is not the last row."
+      },
+      {
+        "line": 11,
+        "code": "print(\"---------\")",
+        "text": "Prints a horizontal line between rows."
+      },
+      {
+        "line": 14,
+        "code": "def winner(b):",
+        "text": "Defines a function to check if someone won."
+      },
+      {
+        "line": 15,
+        "code": "wins = [",
+        "text": "Starts the list of all 8 winning lines."
+      },
+      {
+        "line": 16,
+        "code": "[0,1,2], [3,4,5], [6,7,8],",
+        "text": "Lists the 3 horizontal winning rows."
+      },
+      {
+        "line": 17,
+        "code": "[0,3,6], [1,4,7], [2,5,8],",
+        "text": "Lists the 3 vertical winning columns."
+      },
+      {
+        "line": 18,
+        "code": "[0,4,8], [2,4,6]",
+        "text": "Lists the 2 diagonal winning lines."
+      },
+      {
+        "line": 19,
+        "code": "]",
+        "text": "Ends the winning combinations list."
+      },
+      {
+        "line": 21,
+        "code": "for a, b1, c in wins:",
+        "text": "Checks each winning triplet of positions."
+      },
+      {
+        "line": 22,
+        "code": "if b[a] == b[b1] == b[c] != ' ':",
+        "text": "Checks if all 3 spots match and are not empty."
+      },
+      {
+        "line": 23,
+        "code": "return b[a]",
+        "text": "Returns the winning player symbol ('X' or 'O')."
+      },
+      {
+        "line": 24,
+        "code": "return None",
+        "text": "Returns None when there is no winner yet."
+      },
+      {
+        "line": 27,
+        "code": "def minimax(is_max):",
+        "text": "Defines the Minimax function for computer vs human."
+      },
+      {
+        "line": 28,
+        "code": "w = winner(board)",
+        "text": "Checks if the board already has a winner."
+      },
+      {
+        "line": 30,
+        "code": "if w == 'O':",
+        "text": "Checks if computer 'O' has won."
+      },
+      {
+        "line": 31,
+        "code": "return 1",
+        "text": "Returns +1 score for a computer win."
+      },
+      {
+        "line": 32,
+        "code": "if w == 'X':",
+        "text": "Checks if human 'X' has won."
+      },
+      {
+        "line": 33,
+        "code": "return -1",
+        "text": "Returns -1 score for a human win."
+      },
+      {
+        "line": 34,
+        "code": "if ' ' not in board:",
+        "text": "Checks if no empty squares remain."
+      },
+      {
+        "line": 35,
+        "code": "return 0",
+        "text": "Returns 0 score for a draw."
+      },
+      {
+        "line": 37,
+        "code": "if is_max:",
+        "text": "Runs the maximizing turn for computer 'O'."
+      },
+      {
+        "line": 38,
+        "code": "best = -100",
+        "text": "Starts best score very low (-100)."
+      },
+      {
+        "line": 39,
+        "code": "for i in range(9):",
+        "text": "Tries every board cell from 0 to 8."
+      },
+      {
+        "line": 40,
+        "code": "if board[i] == ' ':",
+        "text": "Checks if the current cell is empty."
+      },
+      {
+        "line": 41,
+        "code": "board[i] = 'O'",
+        "text": "Places 'O' temporarily in that cell."
+      },
+      {
+        "line": 42,
+        "code": "best = max(best, minimax(False))",
+        "text": "Calls Minimax for human's turn and keeps higher score."
+      },
+      {
+        "line": 43,
+        "code": "board[i] = ' '",
+        "text": "Undoes the temporary 'O' move."
+      },
+      {
+        "line": 44,
+        "code": "return best",
+        "text": "Returns the highest score found for 'O'."
+      },
+      {
+        "line": 46,
+        "code": "else:",
+        "text": "Runs the minimizing turn for human 'X'."
+      },
+      {
+        "line": 47,
+        "code": "best = 100",
+        "text": "Starts best score very high (+100)."
+      },
+      {
+        "line": 48,
+        "code": "for i in range(9):",
+        "text": "Tries every board cell from 0 to 8."
+      },
+      {
+        "line": 49,
+        "code": "if board[i] == ' ':",
+        "text": "Checks if the current cell is empty."
+      },
+      {
+        "line": 50,
+        "code": "board[i] = 'X'",
+        "text": "Places 'X' temporarily in that cell."
+      },
+      {
+        "line": 51,
+        "code": "best = min(best, minimax(True))",
+        "text": "Calls Minimax for computer's turn and keeps lower score."
+      },
+      {
+        "line": 52,
+        "code": "board[i] = ' '",
+        "text": "Undoes the temporary 'X' move."
+      },
+      {
+        "line": 53,
+        "code": "return best",
+        "text": "Returns the lowest score found for 'X'."
+      },
+      {
+        "line": 56,
+        "code": "def best_move():",
+        "text": "Defines a function to pick computer's best move."
+      },
+      {
+        "line": 57,
+        "code": "best = -100",
+        "text": "Starts best score at -100."
+      },
+      {
+        "line": 58,
+        "code": "move = -1",
+        "text": "Starts best move index at -1."
+      },
+      {
+        "line": 60,
+        "code": "for i in range(9):",
+        "text": "Tests every cell from 0 to 8."
+      },
+      {
+        "line": 61,
+        "code": "if board[i] == ' ':",
+        "text": "Checks if the cell is empty."
+      },
+      {
+        "line": 62,
+        "code": "board[i] = 'O'",
+        "text": "Places 'O' temporarily in that cell."
+      },
+      {
+        "line": 63,
+        "code": "score = minimax(False)",
+        "text": "Scores this move using Minimax."
+      },
+      {
+        "line": 64,
+        "code": "board[i] = ' '",
+        "text": "Undoes the temporary 'O' move."
+      },
+      {
+        "line": 66,
+        "code": "if score > best:",
+        "text": "Checks if this move beats the previous best score."
+      },
+      {
+        "line": 67,
+        "code": "best = score",
+        "text": "Updates the best score."
+      },
+      {
+        "line": 68,
+        "code": "move = i",
+        "text": "Saves this cell index as the best move."
+      },
+      {
+        "line": 70,
+        "code": "return move",
+        "text": "Returns the chosen optimal move index."
+      },
+      {
+        "line": 73,
+        "code": "while True:",
+        "text": "Starts the main turn-by-turn game loop."
+      },
+      {
+        "line": 74,
+        "code": "display()",
+        "text": "Shows the current board."
+      },
+      {
+        "line": 77,
+        "code": "pos = int(input(\"Enter position (1-9): \")) - 1",
+        "text": "Reads human move (1-9) and converts to 0-8 index."
+      },
+      {
+        "line": 79,
+        "code": "if pos < 0 or pos > 8 or board[pos] != ' ':",
+        "text": "Checks if input is out of range or already taken."
+      },
+      {
+        "line": 80,
+        "code": "print(\"Invalid position! Try again.\")",
+        "text": "Prints an invalid move warning."
+      },
+      {
+        "line": 81,
+        "code": "continue",
+        "text": "Asks for a move again."
+      },
+      {
+        "line": 83,
+        "code": "board[pos] = 'X'",
+        "text": "Places human symbol 'X' on the board."
+      },
+      {
+        "line": 85,
+        "code": "if winner(board) == 'X':",
+        "text": "Checks if human 'X' won."
+      },
+      {
+        "line": 86,
+        "code": "display()",
+        "text": "Shows the winning board."
+      },
+      {
+        "line": 87,
+        "code": "print(\"You win!\")",
+        "text": "Prints that the human won."
+      },
+      {
+        "line": 88,
+        "code": "break",
+        "text": "Ends the game."
+      },
+      {
+        "line": 90,
+        "code": "if ' ' not in board:",
+        "text": "Checks if the board is full (draw)."
+      },
+      {
+        "line": 91,
+        "code": "display()",
+        "text": "Shows the final board."
+      },
+      {
+        "line": 92,
+        "code": "print(\"Match Draw!\")",
+        "text": "Prints match draw message."
+      },
+      {
+        "line": 93,
+        "code": "break",
+        "text": "Ends the game."
+      },
+      {
+        "line": 96,
+        "code": "move = best_move()",
+        "text": "Finds the best move index for computer."
+      },
+      {
+        "line": 97,
+        "code": "board[move] = 'O'",
+        "text": "Places computer symbol 'O' on the board."
+      },
+      {
+        "line": 98,
+        "code": "print(\"Computer chooses position:\", move + 1)",
+        "text": "Prints which position (1-9) the computer picked."
+      },
+      {
+        "line": 100,
+        "code": "if winner(board) == 'O':",
+        "text": "Checks if computer 'O' won."
+      },
+      {
+        "line": 101,
+        "code": "display()",
+        "text": "Shows the winning board."
+      },
+      {
+        "line": 102,
+        "code": "print(\"Computer wins!\")",
+        "text": "Prints that the computer won."
+      },
+      {
+        "line": 103,
+        "code": "break",
+        "text": "Ends the game."
+      },
+      {
+        "line": 105,
+        "code": "if ' ' not in board:",
+        "text": "Checks if the board is full after computer move."
+      },
+      {
+        "line": 106,
+        "code": "display()",
+        "text": "Shows the final board."
+      },
+      {
+        "line": 107,
+        "code": "print(\"Match Draw!\")",
+        "text": "Prints match draw message."
+      },
+      {
+        "line": 108,
+        "code": "break",
+        "text": "Ends the game."
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "title": "A* Search with Manhattan and Euclidean Heuristics",
+    "filename": "02_astar_search.py",
+    "lines": [
+      {
+        "line": 1,
+        "code": "import heapq",
+        "text": "Imports heapq for the min-priority queue."
+      },
+      {
+        "line": 2,
+        "code": "import math",
+        "text": "Imports math for Euclidean distance."
+      },
+      {
+        "line": 4,
+        "code": "grid = [",
+        "text": "Starts the 4x4 grid (0 = open, 1 = wall)."
+      },
+      {
+        "line": 5,
+        "code": "[0, 0, 0, 0],",
+        "text": "Defines row 0 (all open)."
+      },
+      {
+        "line": 6,
+        "code": "[0, 1, 1, 0],",
+        "text": "Defines row 1 with two blocked cells."
+      },
+      {
+        "line": 7,
+        "code": "[0, 0, 0, 0],",
+        "text": "Defines row 2 (all open)."
+      },
+      {
+        "line": 8,
+        "code": "[0, 1, 0, 0]",
+        "text": "Defines row 3 with one blocked cell."
+      },
+      {
+        "line": 9,
+        "code": "]",
+        "text": "Ends the grid definition."
+      },
+      {
+        "line": 10,
+        "code": "start, goal = (0, 0), (3, 3)",
+        "text": "Sets start (0, 0) and goal (3, 3)."
+      },
+      {
+        "line": 13,
+        "code": "def manhattan(a, b):",
+        "text": "Defines Manhattan distance heuristic."
+      },
+      {
+        "line": 14,
+        "code": "return abs(a[0] - b[0]) + abs(a[1] - b[1])",
+        "text": "Returns sum of horizontal and vertical steps."
+      },
+      {
+        "line": 17,
+        "code": "def euclidean(a, b):",
+        "text": "Defines Euclidean distance heuristic."
+      },
+      {
+        "line": 18,
+        "code": "return math.dist(a, b)",
+        "text": "Returns straight-line distance between two points."
+      },
+      {
+        "line": 21,
+        "code": "def astar(h):",
+        "text": "Defines A* search taking heuristic function h."
+      },
+      {
+        "line": 22,
+        "code": "queue = [(h(start, goal), 0, start, [start])]",
+        "text": "Initializes priority queue with (f, g, node, path)."
+      },
+      {
+        "line": 23,
+        "code": "visited = set()",
+        "text": "Creates a set to track visited cells."
+      },
+      {
+        "line": 24,
+        "code": "while queue:",
+        "text": "Loops while there are nodes left to explore."
+      },
+      {
+        "line": 25,
+        "code": "f, g, node, path = heapq.heappop(queue)",
+        "text": "Pops the cell with the lowest f = g + h score."
+      },
+      {
+        "line": 26,
+        "code": "if node in visited:",
+        "text": "Skips this cell if already visited."
+      },
+      {
+        "line": 27,
+        "code": "continue",
+        "text": "Continues to the next queue item."
+      },
+      {
+        "line": 28,
+        "code": "visited.add(node)",
+        "text": "Marks the current cell as visited."
+      },
+      {
+        "line": 29,
+        "code": "if node == goal:",
+        "text": "Checks if we reached the goal cell."
+      },
+      {
+        "line": 30,
+        "code": "return path, g, len(visited)",
+        "text": "Returns shortest path, step cost g, and visited count."
+      },
+      {
+        "line": 31,
+        "code": "x, y = node",
+        "text": "Unpacks current row x and column y."
+      },
+      {
+        "line": 32,
+        "code": "for dx, dy in [(0, 1), (1, 0), (0, -1), (-1, 0)]:",
+        "text": "Loops over 4 directions: right, down, left, up."
+      },
+      {
+        "line": 33,
+        "code": "a, b = x + dx, y + dy",
+        "text": "Computes neighbor coordinates (a, b)."
+      },
+      {
+        "line": 34,
+        "code": "if 0 <= a < 4 and 0 <= b < 4 and grid[a][b] == 0:",
+        "text": "Checks neighbor is inside 4x4 grid and not a wall."
+      },
+      {
+        "line": 35,
+        "code": "n = (a, b)",
+        "text": "Stores neighbor as tuple n."
+      },
+      {
+        "line": 36,
+        "code": "if n not in visited:",
+        "text": "Checks neighbor has not been visited yet."
+      },
+      {
+        "line": 37,
+        "code": "heapq.heappush(",
+        "text": "Pushes neighbor onto priority queue."
+      },
+      {
+        "line": 38,
+        "code": "queue, (g + 1 + h(n, goal), g + 1, n, path + [n])",
+        "text": "Computes f = (g + 1) + h(n, goal) and extends path."
+      },
+      {
+        "line": 39,
+        "code": ")",
+        "text": "Ends the heappush call."
+      },
+      {
+        "line": 40,
+        "code": "return [], -1, len(visited)",
+        "text": "Returns empty path if goal cannot be reached."
+      },
+      {
+        "line": 43,
+        "code": "print(\"Manhattan:\", astar(manhattan))",
+        "text": "Runs and prints A* using Manhattan heuristic."
+      },
+      {
+        "line": 44,
+        "code": "print(\"Euclidean:\", astar(euclidean))",
+        "text": "Runs and prints A* using Euclidean heuristic."
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "title": "Recursive DFS and BFS",
+    "filename": "03_bfs_dfs.py",
+    "lines": [
+      {
+        "line": 1,
+        "code": "graph = {",
+        "text": "Starts the undirected graph as an adjacency dictionary."
+      },
+      {
+        "line": 2,
+        "code": "'A': ['B', 'C'],",
+        "text": "Connects node A to B and C."
+      },
+      {
+        "line": 3,
+        "code": "'B': ['A', 'D', 'E'],",
+        "text": "Connects node B to A, D, and E."
+      },
+      {
+        "line": 4,
+        "code": "'C': ['A', 'F'],",
+        "text": "Connects node C to A and F."
+      },
+      {
+        "line": 5,
+        "code": "'D': ['B'],",
+        "text": "Connects node D to B."
+      },
+      {
+        "line": 6,
+        "code": "'E': ['B'],",
+        "text": "Connects node E to B."
+      },
+      {
+        "line": 7,
+        "code": "'F': ['C']",
+        "text": "Connects node F to C."
+      },
+      {
+        "line": 8,
+        "code": "}",
+        "text": "Ends the graph definition."
+      },
+      {
+        "line": 11,
+        "code": "def dfs(node, visited):",
+        "text": "Defines recursive Depth First Search function."
+      },
+      {
+        "line": 12,
+        "code": "visited.add(node)",
+        "text": "Marks the current node as visited."
+      },
+      {
+        "line": 13,
+        "code": "print(node, end=\" \")",
+        "text": "Prints the current node."
+      },
+      {
+        "line": 14,
+        "code": "for n in graph[node]:",
+        "text": "Loops through all neighbors of the node."
+      },
+      {
+        "line": 15,
+        "code": "if n not in visited:",
+        "text": "Checks if neighbor is unvisited."
+      },
+      {
+        "line": 16,
+        "code": "dfs(n, visited)",
+        "text": "Recursively visits that neighbor."
+      },
+      {
+        "line": 19,
+        "code": "def bfs(queue, visited):",
+        "text": "Defines recursive Breadth First Search function."
+      },
+      {
+        "line": 20,
+        "code": "if not queue:",
+        "text": "Stops recursion when queue becomes empty."
+      },
+      {
+        "line": 21,
+        "code": "return",
+        "text": "Exits the base case."
+      },
+      {
+        "line": 22,
+        "code": "node = queue.pop(0)",
+        "text": "Removes and gets the front node from queue."
+      },
+      {
+        "line": 23,
+        "code": "print(node, end=\" \")",
+        "text": "Prints the current node."
+      },
+      {
+        "line": 24,
+        "code": "for n in graph[node]:",
+        "text": "Loops through all neighbors of the node."
+      },
+      {
+        "line": 25,
+        "code": "if n not in visited:",
+        "text": "Checks if neighbor has not been visited."
+      },
+      {
+        "line": 26,
+        "code": "visited.add(n)",
+        "text": "Marks neighbor as visited."
+      },
+      {
+        "line": 27,
+        "code": "queue.append(n)",
+        "text": "Adds neighbor to the back of the queue."
+      },
+      {
+        "line": 28,
+        "code": "bfs(queue, visited)",
+        "text": "Recursively processes the rest of the queue."
+      },
+      {
+        "line": 31,
+        "code": "print(\"DFS:\")",
+        "text": "Prints DFS heading."
+      },
+      {
+        "line": 32,
+        "code": "dfs('A', set())",
+        "text": "Starts recursive DFS from node 'A'."
+      },
+      {
+        "line": 33,
+        "code": "print(\"\\nBFS:\")",
+        "text": "Prints BFS heading on a new line."
+      },
+      {
+        "line": 34,
+        "code": "bfs(['A'], {'A'})",
+        "text": "Starts recursive BFS from node 'A'."
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "title": "Map Colouring with Backtracking and MRV",
+    "filename": "04_map_colouring.py",
+    "lines": [
+      {
+        "line": 1,
+        "code": "graph = {",
+        "text": "Starts the map graph of connected regions."
+      },
+      {
+        "line": 2,
+        "code": "'A': ['B', 'C'],",
+        "text": "Connects region A to B and C."
+      },
+      {
+        "line": 3,
+        "code": "'B': ['A', 'C', 'D'],",
+        "text": "Connects region B to A, C, and D."
+      },
+      {
+        "line": 4,
+        "code": "'C': ['A', 'B', 'D'],",
+        "text": "Connects region C to A, B, and D."
+      },
+      {
+        "line": 5,
+        "code": "'D': ['B', 'C']",
+        "text": "Connects region D to B and C."
+      },
+      {
+        "line": 6,
+        "code": "}",
+        "text": "Ends the graph dictionary."
+      },
+      {
+        "line": 7,
+        "code": "colors = ['Red', 'Green', 'Blue']",
+        "text": "Lists the 3 allowed colors."
+      },
+      {
+        "line": 8,
+        "code": "result = {}",
+        "text": "Creates an empty dictionary for assigned colors."
+      },
+      {
+        "line": 11,
+        "code": "def available(node):",
+        "text": "Defines helper to find valid colors for a region."
+      },
+      {
+        "line": 12,
+        "code": "return [c for c in colors",
+        "text": "Keeps only colors not used by neighbors."
+      },
+      {
+        "line": 13,
+        "code": "if all(result.get(n) != c for n in graph[node])]",
+        "text": "Checks every neighbor has a different color."
+      },
+      {
+        "line": 16,
+        "code": "def solve():",
+        "text": "Defines backtracking solver with MRV heuristic."
+      },
+      {
+        "line": 17,
+        "code": "if len(result) == len(graph):",
+        "text": "Checks if all regions are colored."
+      },
+      {
+        "line": 18,
+        "code": "return True",
+        "text": "Returns True when a complete solution is found."
+      },
+      {
+        "line": 19,
+        "code": "nodes = [n for n in graph if n not in result]",
+        "text": "Lists all regions not colored yet."
+      },
+      {
+        "line": 20,
+        "code": "node = min(nodes, key=lambda n: len(available(n)))",
+        "text": "Picks the region with fewest valid colors left (MRV)."
+      },
+      {
+        "line": 21,
+        "code": "for color in available(node):",
+        "text": "Tries each valid color for the chosen region."
+      },
+      {
+        "line": 22,
+        "code": "result[node] = color",
+        "text": "Assigns the color temporarily."
+      },
+      {
+        "line": 23,
+        "code": "if solve():",
+        "text": "Recursively tries to color remaining regions."
+      },
+      {
+        "line": 24,
+        "code": "return True",
+        "text": "Returns True if this choice leads to a solution."
+      },
+      {
+        "line": 25,
+        "code": "del result[node]",
+        "text": "Removes the color (backtracks) if it fails."
+      },
+      {
+        "line": 26,
+        "code": "return False",
+        "text": "Returns False if no color works."
+      },
+      {
+        "line": 29,
+        "code": "if solve():",
+        "text": "Runs the map coloring solver."
+      },
+      {
+        "line": 30,
+        "code": "print(result)",
+        "text": "Prints the final color assignment."
+      },
+      {
+        "line": 31,
+        "code": "else:",
+        "text": "Runs if no valid coloring exists."
+      },
+      {
+        "line": 32,
+        "code": "print(\"No solution\")",
+        "text": "Prints no solution message."
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "title": "SMS Spam Detection with Naive Bayes",
+    "filename": "05_naive_bayes_spam_detection.py",
+    "lines": [
+      {
+        "line": 1,
+        "code": "import pandas as pd",
+        "text": "Imports pandas for reading the CSV file."
+      },
+      {
+        "line": 2,
+        "code": "from sklearn.model_selection import train_test_split",
+        "text": "Imports train_test_split to split data."
+      },
+      {
+        "line": 3,
+        "code": "from sklearn.feature_extraction.text import CountVectorizer",
+        "text": "Imports CountVectorizer to turn SMS text into word counts."
+      },
+      {
+        "line": 4,
+        "code": "from sklearn.naive_bayes import MultinomialNB",
+        "text": "Imports MultinomialNB (Naive Bayes classifier)."
+      },
+      {
+        "line": 5,
+        "code": "from sklearn.metrics import *",
+        "text": "Imports evaluation metric functions."
+      },
+      {
+        "line": 7,
+        "code": "data = pd.read_csv(\"spam.csv\", encoding=\"latin-1\")",
+        "text": "Loads spam.csv using latin-1 encoding."
+      },
+      {
+        "line": 8,
+        "code": "X = data[\"v2\"]",
+        "text": "Selects SMS text messages as input X."
+      },
+      {
+        "line": 9,
+        "code": "y = data[\"v1\"]",
+        "text": "Selects spam/ham labels as target y."
+      },
+      {
+        "line": 10,
+        "code": "X_train, X_test, y_train, y_test = train_test_split(",
+        "text": "Splits data into 80% training and 20% testing sets."
+      },
+      {
+        "line": 11,
+        "code": "X, y, test_size=0.2, random_state=42",
+        "text": "Sets test size to 20% with fixed random seed 42."
+      },
+      {
+        "line": 12,
+        "code": ")",
+        "text": "Ends the train_test_split call."
+      },
+      {
+        "line": 14,
+        "code": "cv = CountVectorizer()",
+        "text": "Creates the CountVectorizer object."
+      },
+      {
+        "line": 15,
+        "code": "X_train = cv.fit_transform(X_train)",
+        "text": "Learns vocabulary from training SMS and converts to counts."
+      },
+      {
+        "line": 16,
+        "code": "X_test = cv.transform(X_test)",
+        "text": "Converts test SMS using the learned vocabulary."
+      },
+      {
+        "line": 17,
+        "code": "model = MultinomialNB()",
+        "text": "Creates the Multinomial Naive Bayes model."
+      },
+      {
+        "line": 18,
+        "code": "model.fit(X_train, y_train)",
+        "text": "Trains the model on training word counts and labels."
+      },
+      {
+        "line": 19,
+        "code": "pred = model.predict(X_test)",
+        "text": "Predicts spam or ham on the test messages."
+      },
+      {
+        "line": 21,
+        "code": "print(\"Confusion Matrix:\\n\", confusion_matrix(y_test, pred))",
+        "text": "Prints the confusion matrix."
+      },
+      {
+        "line": 22,
+        "code": "print(\"Accuracy:\", accuracy_score(y_test, pred))",
+        "text": "Prints overall accuracy score."
+      },
+      {
+        "line": 23,
+        "code": "print(\"Precision:\", precision_score(y_test, pred, pos_label=\"spam\"))",
+        "text": "Prints precision for the 'spam' class."
+      },
+      {
+        "line": 24,
+        "code": "print(\"Recall:\", recall_score(y_test, pred, pos_label=\"spam\"))",
+        "text": "Prints recall for the 'spam' class."
+      },
+      {
+        "line": 25,
+        "code": "print(\"F1 Score:\", f1_score(y_test, pred, pos_label=\"spam\"))",
+        "text": "Prints F1 score for the 'spam' class."
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "title": "Loan Approval with a Decision Tree",
+    "filename": "06_decision_tree_loan_approval.py",
+    "lines": [
+      {
+        "line": 1,
+        "code": "import pandas as pd",
+        "text": "Imports pandas for reading the CSV dataset."
+      },
+      {
+        "line": 2,
+        "code": "from sklearn.model_selection import train_test_split",
+        "text": "Imports train_test_split to split data."
+      },
+      {
+        "line": 3,
+        "code": "from sklearn.tree import DecisionTreeClassifier",
+        "text": "Imports DecisionTreeClassifier."
+      },
+      {
+        "line": 4,
+        "code": "from sklearn.metrics import *",
+        "text": "Imports classification metric functions."
+      },
+      {
+        "line": 6,
+        "code": "data = pd.read_csv(\"train.csv\")",
+        "text": "Loads the loan dataset from train.csv."
+      },
+      {
+        "line": 7,
+        "code": "X = data.drop(columns=[\"Loan_Status\"])",
+        "text": "Uses all columns except Loan_Status as features X."
+      },
+      {
+        "line": 8,
+        "code": "X = pd.get_dummies(X).fillna(0)",
+        "text": "Converts text columns to dummy numbers and fills NaNs with 0."
+      },
+      {
+        "line": 9,
+        "code": "y = data[\"Loan_Status\"]",
+        "text": "Selects Loan_Status as target y."
+      },
+      {
+        "line": 10,
+        "code": "X_train, X_test, y_train, y_test = train_test_split(",
+        "text": "Splits data into 80% training and 20% testing sets."
+      },
+      {
+        "line": 11,
+        "code": "X, y, test_size=0.2, random_state=42",
+        "text": "Sets 20% test split with random seed 42."
+      },
+      {
+        "line": 12,
+        "code": ")",
+        "text": "Ends the train_test_split call."
+      },
+      {
+        "line": 14,
+        "code": "model = DecisionTreeClassifier(random_state=42)",
+        "text": "Creates a Decision Tree classifier with fixed seed."
+      },
+      {
+        "line": 15,
+        "code": "model.fit(X_train, y_train)",
+        "text": "Trains the decision tree on training data."
+      },
+      {
+        "line": 16,
+        "code": "pred = model.predict(X_test)",
+        "text": "Predicts loan approval on the test set."
+      },
+      {
+        "line": 18,
+        "code": "print(\"Confusion Matrix:\\n\", confusion_matrix(y_test, pred))",
+        "text": "Prints the confusion matrix."
+      },
+      {
+        "line": 19,
+        "code": "print(\"Accuracy:\", accuracy_score(y_test, pred))",
+        "text": "Prints overall accuracy score."
+      },
+      {
+        "line": 20,
+        "code": "print(\"Precision:\", precision_score(y_test, pred, pos_label=\"Y\"))",
+        "text": "Prints precision for approved loans ('Y')."
+      },
+      {
+        "line": 21,
+        "code": "print(\"Recall:\", recall_score(y_test, pred, pos_label=\"Y\"))",
+        "text": "Prints recall for approved loans ('Y')."
+      },
+      {
+        "line": 22,
+        "code": "print(\"F1 Score:\", f1_score(y_test, pred, pos_label=\"Y\"))",
+        "text": "Prints F1 score for approved loans ('Y')."
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "title": "Student Score Prediction with Linear Regression",
+    "filename": "07_linear_regression_exam_scores.py",
+    "lines": [
+      {
+        "line": 1,
+        "code": "import pandas as pd",
+        "text": "Imports pandas for reading the CSV file."
+      },
+      {
+        "line": 2,
+        "code": "import numpy as np",
+        "text": "Imports numpy for square root calculation."
+      },
+      {
+        "line": 3,
+        "code": "from sklearn.model_selection import train_test_split",
+        "text": "Imports train_test_split to split data."
+      },
+      {
+        "line": 4,
+        "code": "from sklearn.linear_model import LinearRegression",
+        "text": "Imports LinearRegression model."
+      },
+      {
+        "line": 5,
+        "code": "from sklearn.metrics import *",
+        "text": "Imports regression error metrics."
+      },
+      {
+        "line": 7,
+        "code": "data = pd.read_csv(\"student_scores.csv\")",
+        "text": "Loads student_scores.csv into a DataFrame."
+      },
+      {
+        "line": 8,
+        "code": "X = data[[\"Hours\"]]",
+        "text": "Selects study Hours as 2D input feature X."
+      },
+      {
+        "line": 9,
+        "code": "y = data[\"Scores\"]",
+        "text": "Selects exam Scores as target y."
+      },
+      {
+        "line": 10,
+        "code": "X_train, X_test, y_train, y_test = train_test_split(",
+        "text": "Splits data into 80% train and 20% test sets."
+      },
+      {
+        "line": 11,
+        "code": "X, y, test_size=0.2, random_state=42",
+        "text": "Uses 20% test split with random seed 42."
+      },
+      {
+        "line": 12,
+        "code": ")",
+        "text": "Ends the train_test_split call."
+      },
+      {
+        "line": 14,
+        "code": "model = LinearRegression()",
+        "text": "Creates a Linear Regression model."
+      },
+      {
+        "line": 15,
+        "code": "model.fit(X_train, y_train)",
+        "text": "Fits the best-fit line on training data."
+      },
+      {
+        "line": 16,
+        "code": "pred = model.predict(X_test)",
+        "text": "Predicts exam scores for the test hours."
+      },
+      {
+        "line": 18,
+        "code": "print(\"MAE:\", mean_absolute_error(y_test, pred))",
+        "text": "Prints Mean Absolute Error (MAE)."
+      },
+      {
+        "line": 19,
+        "code": "print(\"MSE:\", mean_squared_error(y_test, pred))",
+        "text": "Prints Mean Squared Error (MSE)."
+      },
+      {
+        "line": 20,
+        "code": "print(\"RMSE:\", np.sqrt(mean_squared_error(y_test, pred)))",
+        "text": "Prints Root Mean Squared Error (RMSE)."
+      },
+      {
+        "line": 21,
+        "code": "print(\"R2 Score:\", r2_score(y_test, pred))",
+        "text": "Prints R-squared (R2) goodness-of-fit score."
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "title": "K-Means Clustering on the Iris Dataset",
+    "filename": "08_kmeans_iris_clustering.py",
+    "lines": [
+      {
+        "line": 4,
+        "code": "import pandas as pd",
+        "text": "Imports pandas for data loading."
+      },
+      {
+        "line": 5,
+        "code": "import matplotlib.pyplot as plt",
+        "text": "Imports matplotlib for plotting clusters."
+      },
+      {
+        "line": 6,
+        "code": "from sklearn.cluster import KMeans",
+        "text": "Imports KMeans clustering algorithm."
+      },
+      {
+        "line": 7,
+        "code": "from sklearn.preprocessing import StandardScaler",
+        "text": "Imports StandardScaler to normalize features."
+      },
+      {
+        "line": 10,
+        "code": "data = pd.read_csv(\"Iris.csv\")",
+        "text": "Loads Iris.csv into a DataFrame."
+      },
+      {
+        "line": 13,
+        "code": "print(\"Dataset:\")",
+        "text": "Prints a heading for the raw dataset."
+      },
+      {
+        "line": 14,
+        "code": "print(data.head())",
+        "text": "Displays the first 5 rows of Iris data."
+      },
+      {
+        "line": 17,
+        "code": "X = data.drop(columns=['Id', 'Species'], errors='ignore')",
+        "text": "Drops Id and Species columns so clustering is unsupervised."
+      },
+      {
+        "line": 20,
+        "code": "scaler = StandardScaler()",
+        "text": "Creates a StandardScaler object."
+      },
+      {
+        "line": 21,
+        "code": "X_scaled = scaler.fit_transform(X)",
+        "text": "Standardizes features to zero mean and unit variance."
+      },
+      {
+        "line": 24,
+        "code": "kmeans = KMeans(n_clusters=3, random_state=42, n_init=10)",
+        "text": "Creates KMeans with 3 clusters and fixed seed."
+      },
+      {
+        "line": 25,
+        "code": "kmeans.fit(X_scaled)",
+        "text": "Fits KMeans to the scaled Iris features."
+      },
+      {
+        "line": 28,
+        "code": "data['Cluster'] = kmeans.labels_",
+        "text": "Saves each flower's cluster number in a new column."
+      },
+      {
+        "line": 31,
+        "code": "print(\"\\nClustered Data:\")",
+        "text": "Prints a heading for clustered output."
+      },
+      {
+        "line": 32,
+        "code": "print(data.head(10))",
+        "text": "Displays the first 10 rows with cluster labels."
+      },
+      {
+        "line": 35,
+        "code": "print(\"\\nCluster Counts:\")",
+        "text": "Prints a heading for cluster sizes."
+      },
+      {
+        "line": 36,
+        "code": "print(data['Cluster'].value_counts())",
+        "text": "Counts how many flowers landed in each cluster."
+      },
+      {
+        "line": 39,
+        "code": "plt.figure(figsize=(8, 6))",
+        "text": "Creates an 8x6 figure for the scatter plot."
+      },
+      {
+        "line": 40,
+        "code": "plt.scatter(X_scaled[:, 0], X_scaled[:, 1], c=kmeans.labels_, cmap='viridis')",
+        "text": "Plots scaled Sepal Length vs Width colored by cluster."
+      },
+      {
+        "line": 41,
+        "code": "plt.xlabel('Sepal Length')",
+        "text": "Labels the x-axis as Sepal Length."
+      },
+      {
+        "line": 42,
+        "code": "plt.ylabel('Sepal Width')",
+        "text": "Labels the y-axis as Sepal Width."
+      },
+      {
+        "line": 43,
+        "code": "plt.title('K-Means Clustering on Iris Dataset')",
+        "text": "Sets the plot title."
+      },
+      {
+        "line": 44,
+        "code": "plt.tight_layout()",
+        "text": "Adjusts spacing so labels do not clip."
+      },
+      {
+        "line": 45,
+        "code": "plt.show(block=True)",
+        "text": "Displays the plot window."
+      }
+    ]
+  },
+  {
+    "id": 9,
+    "title": "Email Spam Detection with KNN and SVM",
+    "filename": "09_knn_svm_email_spam.py",
+    "lines": [
+      {
+        "line": 1,
+        "code": "import pandas as pd",
+        "text": "Imports pandas to load emails.csv."
+      },
+      {
+        "line": 2,
+        "code": "from sklearn.model_selection import train_test_split",
+        "text": "Imports train_test_split to split data."
+      },
+      {
+        "line": 3,
+        "code": "from sklearn.neighbors import KNeighborsClassifier",
+        "text": "Imports K-Nearest Neighbors classifier."
+      },
+      {
+        "line": 4,
+        "code": "from sklearn.svm import SVC",
+        "text": "Imports Support Vector Machine classifier (SVC)."
+      },
+      {
+        "line": 5,
+        "code": "from sklearn.metrics import *",
+        "text": "Imports evaluation metrics."
+      },
+      {
+        "line": 7,
+        "code": "data = pd.read_csv(\"emails.csv\")",
+        "text": "Loads the email word-count dataset."
+      },
+      {
+        "line": 8,
+        "code": "X = data.drop(columns=[\"Email No.\", \"Prediction\"])",
+        "text": "Drops Email No. and Prediction to keep word features X."
+      },
+      {
+        "line": 9,
+        "code": "y = data[\"Prediction\"]",
+        "text": "Selects Prediction (0 = normal, 1 = spam) as target y."
+      },
+      {
+        "line": 10,
+        "code": "X_train, X_test, y_train, y_test = train_test_split(",
+        "text": "Splits data into 80% train and 20% test sets."
+      },
+      {
+        "line": 11,
+        "code": "X, y, test_size=0.2, random_state=42",
+        "text": "Sets 20% test split with random seed 42."
+      },
+      {
+        "line": 12,
+        "code": ")",
+        "text": "Ends the train_test_split call."
+      },
+      {
+        "line": 14,
+        "code": "models = [KNeighborsClassifier(n_neighbors=5), SVC()]",
+        "text": "Lists both models: KNN (k=5) and SVM."
+      },
+      {
+        "line": 15,
+        "code": "for model in models:",
+        "text": "Loops over each model to train and evaluate."
+      },
+      {
+        "line": 16,
+        "code": "model.fit(X_train, y_train)",
+        "text": "Trains the current model on training emails."
+      },
+      {
+        "line": 17,
+        "code": "pred = model.predict(X_test)",
+        "text": "Predicts spam labels for test emails."
+      },
+      {
+        "line": 18,
+        "code": "print(\"\\n\", model.__class__.__name__)",
+        "text": "Prints the model class name."
+      },
+      {
+        "line": 19,
+        "code": "print(\"Confusion Matrix:\\n\", confusion_matrix(y_test, pred))",
+        "text": "Prints the confusion matrix."
+      },
+      {
+        "line": 20,
+        "code": "print(\"Accuracy:\", accuracy_score(y_test, pred))",
+        "text": "Prints accuracy score."
+      },
+      {
+        "line": 21,
+        "code": "print(\"Precision:\", precision_score(y_test, pred))",
+        "text": "Prints precision score."
+      },
+      {
+        "line": 22,
+        "code": "print(\"Recall:\", recall_score(y_test, pred))",
+        "text": "Prints recall score."
+      },
+      {
+        "line": 23,
+        "code": "print(\"F1 Score:\", f1_score(y_test, pred))",
+        "text": "Prints F1 score."
+      }
+    ]
+  },
+  {
+    "id": 10,
+    "title": "Iris Classification with Boosting and Hard and Soft Voting",
+    "filename": "10_iris_ensemble_classification.py",
+    "lines": [
+      {
+        "line": 1,
+        "code": "from sklearn.datasets import load_iris",
+        "text": "Imports built-in Iris dataset loader."
+      },
+      {
+        "line": 2,
+        "code": "from sklearn.model_selection import train_test_split",
+        "text": "Imports train_test_split to split data."
+      },
+      {
+        "line": 3,
+        "code": "from sklearn.ensemble import *",
+        "text": "Imports AdaBoost, GradientBoosting, and VotingClassifier."
+      },
+      {
+        "line": 4,
+        "code": "from sklearn.metrics import accuracy_score",
+        "text": "Imports accuracy_score metric."
+      },
+      {
+        "line": 5,
+        "code": "from xgboost import XGBClassifier",
+        "text": "Imports XGBoost classifier."
+      },
+      {
+        "line": 7,
+        "code": "X, y = load_iris(return_X_y=True)",
+        "text": "Loads Iris features X and species labels y."
+      },
+      {
+        "line": 8,
+        "code": "X_train, X_test, y_train, y_test = train_test_split(",
+        "text": "Splits data into 80% train and 20% test sets."
+      },
+      {
+        "line": 9,
+        "code": "X, y, test_size=0.2, random_state=42",
+        "text": "Uses 20% test split with random seed 42."
+      },
+      {
+        "line": 10,
+        "code": ")",
+        "text": "Ends the train_test_split call."
+      },
+      {
+        "line": 12,
+        "code": "models = [",
+        "text": "Starts the list of three boosting models."
+      },
+      {
+        "line": 13,
+        "code": "(\"AdaBoost\", AdaBoostClassifier(random_state=42)),",
+        "text": "Adds AdaBoost classifier."
+      },
+      {
+        "line": 14,
+        "code": "(\"GBM\", GradientBoostingClassifier(random_state=42)),",
+        "text": "Adds Gradient Boosting classifier (GBM)."
+      },
+      {
+        "line": 15,
+        "code": "(\"XGBoost\", XGBClassifier(random_state=42))",
+        "text": "Adds XGBoost classifier."
+      },
+      {
+        "line": 16,
+        "code": "]",
+        "text": "Ends the boosting models list."
+      },
+      {
+        "line": 17,
+        "code": "hard = VotingClassifier(estimators=models, voting=\"hard\")",
+        "text": "Builds a Hard Voting classifier using majority vote."
+      },
+      {
+        "line": 18,
+        "code": "soft = VotingClassifier(estimators=models, voting=\"soft\")",
+        "text": "Builds a Soft Voting classifier using predicted probabilities."
+      },
+      {
+        "line": 19,
+        "code": "for name, model in models + [(\"Hard Voting\", hard), (\"Soft Voting\", soft)]:",
+        "text": "Loops through all 3 boosting models plus Hard and Soft voting."
+      },
+      {
+        "line": 20,
+        "code": "model.fit(X_train, y_train)",
+        "text": "Trains each classifier on the Iris training set."
+      },
+      {
+        "line": 21,
+        "code": "pred = model.predict(X_test)",
+        "text": "Predicts species on the test set."
+      },
+      {
+        "line": 22,
+        "code": "print(name, \"Accuracy:\", accuracy_score(y_test, pred))",
+        "text": "Prints the classifier name and test accuracy."
+      }
+    ]
+  },
+  {
+    "id": 11,
+    "title": "Keyword-Based and Intent-Based College Chatbot",
+    "filename": "11_college_faq_chatbot.py",
+    "lines": [
+      {
+        "line": 3,
+        "code": "keyword_responses = {",
+        "text": "Starts dictionary of single-keyword FAQ replies."
+      },
+      {
+        "line": 4,
+        "code": "(\"admission\",): \"Admissions are based on eligibility criteria.\",",
+        "text": "Maps 'admission' keyword to eligibility reply."
+      },
+      {
+        "line": 5,
+        "code": "(\"fees\",): \"Please contact the college office for fee details.\",",
+        "text": "Maps 'fees' keyword to college office reply."
+      },
+      {
+        "line": 6,
+        "code": "(\"library\",): \"The college library is open from 9 AM to 5 PM.\",",
+        "text": "Maps 'library' keyword to timing reply."
+      },
+      {
+        "line": 7,
+        "code": "(\"department\",): \"Our department offers various engineering courses.\",",
+        "text": "Maps 'department' keyword to engineering courses reply."
+      },
+      {
+        "line": 8,
+        "code": "(\"exam\",): \"Exam schedules are announced by the college.\"",
+        "text": "Maps 'exam' keyword to exam schedule reply."
+      },
+      {
+        "line": 9,
+        "code": "}",
+        "text": "Ends keyword_responses dictionary."
+      },
+      {
+        "line": 11,
+        "code": "intent_responses = {",
+        "text": "Starts dictionary of multi-word intent FAQ replies."
+      },
+      {
+        "line": 12,
+        "code": "(\"hi\", \"hello\", \"hey\"): \"Hello! Welcome to the college FAQ chatbot.\",",
+        "text": "Matches greeting words to a welcome message."
+      },
+      {
+        "line": 13,
+        "code": "(\"admission\", \"enroll\", \"apply\"): \"You can apply for admission through the college admission office.\",",
+        "text": "Matches admission/enroll/apply words to application info."
+      },
+      {
+        "line": 14,
+        "code": "(\"fees\", \"payment\", \"fee\"): \"For fee details, contact the college office.\",",
+        "text": "Matches fee/payment words to fee info."
+      },
+      {
+        "line": 15,
+        "code": "(\"library\", \"books\"): \"The library provides books and study materials.\",",
+        "text": "Matches library/books words to study material info."
+      },
+      {
+        "line": 16,
+        "code": "(\"exam\", \"test\", \"paper\"): \"Exam details are available on the college notice board.\",",
+        "text": "Matches exam/test/paper words to notice board info."
+      },
+      {
+        "line": 17,
+        "code": "(\"bye\", \"exit\"): \"Thank you! Goodbye.\"",
+        "text": "Matches bye/exit words to a goodbye reply."
+      },
+      {
+        "line": 18,
+        "code": "}",
+        "text": "Ends intent_responses dictionary."
+      },
+      {
+        "line": 21,
+        "code": "bots = {\"1\": keyword_responses, \"2\": intent_responses}",
+        "text": "Maps menu choices '1' and '2' to the two bot dictionaries."
+      },
+      {
+        "line": 23,
+        "code": "print(\"COLLEGE FAQ CHATBOT\")",
+        "text": "Prints the chatbot title."
+      },
+      {
+        "line": 24,
+        "code": "print(\"1. Keyword Based\")",
+        "text": "Prints option 1 for Keyword Based."
+      },
+      {
+        "line": 25,
+        "code": "print(\"2. Intent Based\")",
+        "text": "Prints option 2 for Intent Based."
+      },
+      {
+        "line": 26,
+        "code": "choice = input(\"Choose chatbot: \")",
+        "text": "Reads user's chatbot mode choice."
+      },
+      {
+        "line": 28,
+        "code": "selected_bot = bots.get(choice)",
+        "text": "Gets the chosen response dictionary (or None if invalid)."
+      },
+      {
+        "line": 30,
+        "code": "if not selected_bot:",
+        "text": "Checks if the choice was invalid."
+      },
+      {
+        "line": 31,
+        "code": "print(\"Invalid choice!\")",
+        "text": "Prints an invalid choice message."
+      },
+      {
+        "line": 32,
+        "code": "else:",
+        "text": "Runs the chat loop when choice is valid."
+      },
+      {
+        "line": 33,
+        "code": "while True:",
+        "text": "Starts an infinite conversation loop."
+      },
+      {
+        "line": 34,
+        "code": "question = input(\"\\nYou: \").lower()",
+        "text": "Reads user question in lowercase."
+      },
+      {
+        "line": 36,
+        "code": "if question == \"exit\":",
+        "text": "Checks if user typed 'exit'."
+      },
+      {
+        "line": 37,
+        "code": "print(\"Chatbot: Goodbye!\")",
+        "text": "Prints goodbye message."
+      },
+      {
+        "line": 38,
+        "code": "break",
+        "text": "Stops the chat loop."
+      },
+      {
+        "line": 41,
+        "code": "reply = \"Sorry, I don't know the answer.\"",
+        "text": "Sets a default fallback reply if no word matches."
+      },
+      {
+        "line": 42,
+        "code": "for keywords, answer in selected_bot.items():",
+        "text": "Checks each keyword tuple and reply in the selected bot."
+      },
+      {
+        "line": 43,
+        "code": "if any(word in question for word in keywords):",
+        "text": "Checks if any keyword appears in the user's question."
+      },
+      {
+        "line": 44,
+        "code": "reply = answer",
+        "text": "Sets the matching reply."
+      },
+      {
+        "line": 45,
+        "code": "break",
+        "text": "Stops searching once a match is found."
+      },
+      {
+        "line": 47,
+        "code": "print(\"Chatbot:\", reply)",
+        "text": "Prints the chatbot's reply."
+      }
+    ]
+  },
+  {
+    "id": 12,
+    "title": "Alpha-Beta Tree Search",
+    "filename": "12_alpha_beta_pruning.py",
+    "lines": [
+      {
+        "line": 3,
+        "code": "def alphabeta(depth, node, maximizing, values, alpha, beta):",
+        "text": "Defines recursive Alpha-Beta tree search function."
+      },
+      {
+        "line": 6,
+        "code": "if depth == 3:",
+        "text": "Checks if recursion reached leaf depth 3."
+      },
+      {
+        "line": 7,
+        "code": "return values[node]",
+        "text": "Returns the leaf score at values[node]."
+      },
+      {
+        "line": 9,
+        "code": "if maximizing:",
+        "text": "Runs the maximizing player's turn."
+      },
+      {
+        "line": 10,
+        "code": "best = float('-inf')",
+        "text": "Starts best value at negative infinity."
+      },
+      {
+        "line": 12,
+        "code": "for i in range(2):",
+        "text": "Loops over left (0) and right (1) child branches."
+      },
+      {
+        "line": 13,
+        "code": "value = alphabeta(depth + 1, node * 2 + i,",
+        "text": "Recursively evaluates child node as minimizing turn."
+      },
+      {
+        "line": 14,
+        "code": "False, values, alpha, beta)",
+        "text": "Passes updated depth, child index, alpha, and beta."
+      },
+      {
+        "line": 16,
+        "code": "best = max(best, value)",
+        "text": "Keeps the maximum child value."
+      },
+      {
+        "line": 17,
+        "code": "alpha = max(alpha, best)",
+        "text": "Raises alpha lower bound for MAX."
+      },
+      {
+        "line": 19,
+        "code": "if beta <= alpha:",
+        "text": "Checks if beta <= alpha (prune condition)."
+      },
+      {
+        "line": 20,
+        "code": "break",
+        "text": "Prunes remaining child branches."
+      },
+      {
+        "line": 22,
+        "code": "return best",
+        "text": "Returns best value for MAX."
+      },
+      {
+        "line": 24,
+        "code": "else:",
+        "text": "Runs the minimizing player's turn."
+      },
+      {
+        "line": 25,
+        "code": "best = float('inf')",
+        "text": "Starts best value at positive infinity."
+      },
+      {
+        "line": 27,
+        "code": "for i in range(2):",
+        "text": "Loops over left (0) and right (1) child branches."
+      },
+      {
+        "line": 28,
+        "code": "value = alphabeta(depth + 1, node * 2 + i,",
+        "text": "Recursively evaluates child node as maximizing turn."
+      },
+      {
+        "line": 29,
+        "code": "True, values, alpha, beta)",
+        "text": "Passes updated depth, child index, alpha, and beta."
+      },
+      {
+        "line": 31,
+        "code": "best = min(best, value)",
+        "text": "Keeps the minimum child value."
+      },
+      {
+        "line": 32,
+        "code": "beta = min(beta, best)",
+        "text": "Lowers beta upper bound for MIN."
+      },
+      {
+        "line": 34,
+        "code": "if beta <= alpha:",
+        "text": "Checks if beta <= alpha (prune condition)."
+      },
+      {
+        "line": 35,
+        "code": "break",
+        "text": "Prunes remaining child branches."
+      },
+      {
+        "line": 37,
+        "code": "return best",
+        "text": "Returns best value for MIN."
+      },
+      {
+        "line": 41,
+        "code": "values = [3, 5, 6, 9, 1, 2, 0, -1]",
+        "text": "Sets the 8 leaf node values of the game tree."
+      },
+      {
+        "line": 44,
+        "code": "result = alphabeta(0, 0, True, values,",
+        "text": "Starts Alpha-Beta search at root depth 0, node 0."
+      },
+      {
+        "line": 45,
+        "code": "float('-inf'), float('inf'))",
+        "text": "Starts with alpha = -inf and beta = +inf."
+      },
+      {
+        "line": 47,
+        "code": "print(\"Best value:\", result)",
+        "text": "Prints the optimal game value found."
+      }
+    ]
+  },
+  {
+    "id": 13,
+    "title": "N-Queens with Backtracking and Branch and Bound",
+    "filename": "13_n_queens_branch_and_bound.py",
+    "lines": [
+      {
+        "line": 3,
+        "code": "N = 4",
+        "text": "Sets board size to 4x4 (4 queens)."
+      },
+      {
+        "line": 5,
+        "code": "board = [-1] * N",
+        "text": "Stores queen column for each row (-1 = empty)."
+      },
+      {
+        "line": 6,
+        "code": "cols = [False] * N",
+        "text": "Tracks which columns already have a queen."
+      },
+      {
+        "line": 7,
+        "code": "diag1 = [False] * (2 * N - 1)  # row + col",
+        "text": "Tracks occupied / diagonals (row + col)."
+      },
+      {
+        "line": 8,
+        "code": "diag2 = [False] * (2 * N - 1)  # row - col + N - 1",
+        "text": "Tracks occupied \\ diagonals (row - col + N - 1)."
+      },
+      {
+        "line": 12,
+        "code": "def solve(row):",
+        "text": "Defines recursive Branch-and-Bound + Backtracking solver."
+      },
+      {
+        "line": 13,
+        "code": "if row == N:",
+        "text": "Returns True when all N rows have a queen."
+      },
+      {
+        "line": 14,
+        "code": "return True",
+        "text": "Signals a complete valid placement."
+      },
+      {
+        "line": 16,
+        "code": "for col in range(N):",
+        "text": "Tries placing a queen in each column of this row."
+      },
+      {
+        "line": 18,
+        "code": "if not cols[col] and not diag1[row + col] and not diag2[row - col + N - 1]:",
+        "text": "Prunes instantly if column or either diagonal is attacked."
+      },
+      {
+        "line": 19,
+        "code": "board[row] = col",
+        "text": "Places queen at (row, col)."
+      },
+      {
+        "line": 20,
+        "code": "cols[col] = diag1[row + col] = diag2[row - col + N - 1] = True",
+        "text": "Marks column and both diagonals as occupied."
+      },
+      {
+        "line": 22,
+        "code": "if solve(row + 1):",
+        "text": "Recursively solves the next row."
+      },
+      {
+        "line": 23,
+        "code": "return True",
+        "text": "Returns True if remaining rows succeed."
+      },
+      {
+        "line": 26,
+        "code": "board[row] = -1",
+        "text": "Removes queen (backtracks) if path fails."
+      },
+      {
+        "line": 27,
+        "code": "cols[col] = diag1[row + col] = diag2[row - col + N - 1] = False",
+        "text": "Unmarks column and diagonals for other branches."
+      },
+      {
+        "line": 29,
+        "code": "return False",
+        "text": "Returns False if no column works in this row."
+      },
+      {
+        "line": 33,
+        "code": "if solve(0):",
+        "text": "Starts solving from row 0."
+      },
+      {
+        "line": 34,
+        "code": "print(\"Solution:\")",
+        "text": "Prints solution heading."
+      },
+      {
+        "line": 35,
+        "code": "for i in range(N):",
+        "text": "Loops over each row to display the board."
+      },
+      {
+        "line": 36,
+        "code": "for j in range(N):",
+        "text": "Loops over each column in the row."
+      },
+      {
+        "line": 37,
+        "code": "if board[i] == j:",
+        "text": "Checks if a queen is placed at (i, j)."
+      },
+      {
+        "line": 38,
+        "code": "print(\"Q\", end=\" \")",
+        "text": "Prints 'Q' for a queen."
+      },
+      {
+        "line": 39,
+        "code": "else:",
+        "text": "Handles empty squares."
+      },
+      {
+        "line": 40,
+        "code": "print(\".\", end=\" \")",
+        "text": "Prints '.' for an empty square."
+      },
+      {
+        "line": 41,
+        "code": "print()",
+        "text": "Moves to the next line after each row."
+      },
+      {
+        "line": 42,
+        "code": "else:",
+        "text": "Runs if no placement is possible."
+      },
+      {
+        "line": 43,
+        "code": "print(\"No solution exists\")",
+        "text": "Prints no solution message."
+      }
+    ]
+  },
+  {
+    "id": 14,
+    "title": "Customer Segmentation with GMM and Birch",
+    "filename": "14_customer_segmentation.py",
+    "lines": [
+      {
+        "line": 3,
+        "code": "import pandas as pd",
+        "text": "Imports pandas to load Mall_Customers.csv."
+      },
+      {
+        "line": 4,
+        "code": "from sklearn.model_selection import train_test_split, KFold",
+        "text": "Imports train_test_split and KFold cross-validation."
+      },
+      {
+        "line": 5,
+        "code": "from sklearn.preprocessing import StandardScaler",
+        "text": "Imports StandardScaler to normalize features."
+      },
+      {
+        "line": 6,
+        "code": "from sklearn.mixture import GaussianMixture",
+        "text": "Imports GaussianMixture clustering model."
+      },
+      {
+        "line": 7,
+        "code": "from sklearn.cluster import Birch",
+        "text": "Imports Birch clustering model."
+      },
+      {
+        "line": 8,
+        "code": "from sklearn.metrics import silhouette_score",
+        "text": "Imports silhouette_score to evaluate clusters."
+      },
+      {
+        "line": 11,
+        "code": "df = pd.read_csv(\"Mall_Customers.csv\")",
+        "text": "Loads Mall_Customers.csv into a DataFrame."
+      },
+      {
+        "line": 14,
+        "code": "features = df[[\"Annual Income (k$)\", \"Spending Score (1-100)\"]]",
+        "text": "Selects Annual Income and Spending Score as features."
+      },
+      {
+        "line": 17,
+        "code": "X_train_raw, X_test_raw = train_test_split(",
+        "text": "Splits customer data into 80% train and 20% test sets."
+      },
+      {
+        "line": 18,
+        "code": "features, test_size=0.2, random_state=42",
+        "text": "Sets 20% test split with random seed 42."
+      },
+      {
+        "line": 19,
+        "code": ")",
+        "text": "Ends the train_test_split call."
+      },
+      {
+        "line": 22,
+        "code": "scaler = StandardScaler()",
+        "text": "Creates a StandardScaler object."
+      },
+      {
+        "line": 23,
+        "code": "X_train = scaler.fit_transform(X_train_raw)",
+        "text": "Fits scaler on training data and transforms it."
+      },
+      {
+        "line": 24,
+        "code": "X_test = scaler.transform(X_test_raw)",
+        "text": "Scales test data using training statistics."
+      },
+      {
+        "line": 25,
+        "code": "X_scaled = scaler.transform(features)",
+        "text": "Scales full feature set for cluster profiling."
+      },
+      {
+        "line": 28,
+        "code": "gmm = GaussianMixture(n_components=5, random_state=42)",
+        "text": "Creates Gaussian Mixture Model with 5 clusters."
+      },
+      {
+        "line": 29,
+        "code": "gmm.fit(X_train)",
+        "text": "Fits GMM on scaled training data."
+      },
+      {
+        "line": 30,
+        "code": "gmm_pred = gmm.predict(X_test)",
+        "text": "Predicts clusters for test customers."
+      },
+      {
+        "line": 33,
+        "code": "birch = Birch(n_clusters=5)",
+        "text": "Creates Birch clustering model with 5 clusters."
+      },
+      {
+        "line": 34,
+        "code": "birch.fit(X_train)",
+        "text": "Fits Birch on scaled training data."
+      },
+      {
+        "line": 35,
+        "code": "birch_pred = birch.predict(X_test)",
+        "text": "Predicts clusters for test customers."
+      },
+      {
+        "line": 38,
+        "code": "print(\"Gaussian Mixture Silhouette Score:\",",
+        "text": "Prints GMM test silhouette score."
+      },
+      {
+        "line": 39,
+        "code": "silhouette_score(X_test, gmm_pred))",
+        "text": "Computes silhouette score on test data for GMM."
+      },
+      {
+        "line": 41,
+        "code": "print(\"Birch Silhouette Score:\",",
+        "text": "Prints Birch test silhouette score."
+      },
+      {
+        "line": 42,
+        "code": "silhouette_score(X_test, birch_pred))",
+        "text": "Computes silhouette score on test data for Birch."
+      },
+      {
+        "line": 45,
+        "code": "df[\"GMM_Cluster\"] = gmm.predict(X_scaled)",
+        "text": "Assigns GMM cluster IDs to all customers."
+      },
+      {
+        "line": 46,
+        "code": "df[\"Birch_Cluster\"] = birch.predict(X_scaled)",
+        "text": "Assigns Birch cluster IDs to all customers."
+      },
+      {
+        "line": 48,
+        "code": "print(\"\\nGMM Cluster Summary:\")",
+        "text": "Prints GMM cluster summary heading."
+      },
+      {
+        "line": 49,
+        "code": "print(df.groupby(\"GMM_Cluster\")[[\"Annual Income (k$)\", \"Spending Score (1-100)\"]].mean())",
+        "text": "Shows mean income and spending score per GMM cluster."
+      },
+      {
+        "line": 51,
+        "code": "print(\"\\nBirch Cluster Summary:\")",
+        "text": "Prints Birch cluster summary heading."
+      },
+      {
+        "line": 52,
+        "code": "print(df.groupby(\"Birch_Cluster\")[[\"Annual Income (k$)\", \"Spending Score (1-100)\"]].mean())",
+        "text": "Shows mean income and spending score per Birch cluster."
+      },
+      {
+        "line": 55,
+        "code": "kf = KFold(n_splits=5, shuffle=True, random_state=42)",
+        "text": "Sets up 5-fold cross-validation with shuffling."
+      },
+      {
+        "line": 57,
+        "code": "gmm_scores = []",
+        "text": "Creates list to store GMM CV scores."
+      },
+      {
+        "line": 58,
+        "code": "birch_scores = []",
+        "text": "Creates list to store Birch CV scores."
+      },
+      {
+        "line": 60,
+        "code": "for train_index, test_index in kf.split(X_train_raw):",
+        "text": "Loops over each of the 5 cross-validation folds."
+      },
+      {
+        "line": 61,
+        "code": "cv_scaler = StandardScaler()",
+        "text": "Creates a fresh scaler for this fold."
+      },
+      {
+        "line": 62,
+        "code": "x1 = cv_scaler.fit_transform(X_train_raw.iloc[train_index])",
+        "text": "Fits and transforms the fold's training split."
+      },
+      {
+        "line": 63,
+        "code": "x2 = cv_scaler.transform(X_train_raw.iloc[test_index])",
+        "text": "Transforms the fold's validation split."
+      },
+      {
+        "line": 65,
+        "code": "model1 = GaussianMixture(n_components=5, random_state=42)",
+        "text": "Creates a GMM model for this fold."
+      },
+      {
+        "line": 66,
+        "code": "model1.fit(x1)",
+        "text": "Fits GMM on the fold's training data."
+      },
+      {
+        "line": 67,
+        "code": "pred1 = model1.predict(x2)",
+        "text": "Predicts clusters on the validation fold."
+      },
+      {
+        "line": 68,
+        "code": "gmm_scores.append(silhouette_score(x2, pred1))",
+        "text": "Saves the GMM silhouette score for this fold."
+      },
+      {
+        "line": 70,
+        "code": "model2 = Birch(n_clusters=5)",
+        "text": "Creates a Birch model for this fold."
+      },
+      {
+        "line": 71,
+        "code": "model2.fit(x1)",
+        "text": "Fits Birch on the fold's training data."
+      },
+      {
+        "line": 72,
+        "code": "pred2 = model2.predict(x2)",
+        "text": "Predicts clusters on the validation fold."
+      },
+      {
+        "line": 73,
+        "code": "birch_scores.append(silhouette_score(x2, pred2))",
+        "text": "Saves the Birch silhouette score for this fold."
+      },
+      {
+        "line": 75,
+        "code": "print(\"\\nCross Validation Results\")",
+        "text": "Prints cross-validation heading."
+      },
+      {
+        "line": 76,
+        "code": "print(\"GMM Average Score:\", sum(gmm_scores) / len(gmm_scores))",
+        "text": "Prints average 5-fold silhouette score for GMM."
+      },
+      {
+        "line": 77,
+        "code": "print(\"Birch Average Score:\", sum(birch_scores) / len(birch_scores))",
+        "text": "Prints average 5-fold silhouette score for Birch."
+      }
+    ]
+  }
+]
