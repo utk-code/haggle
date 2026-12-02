@@ -1,72 +1,47 @@
-# College FAQ Chatbot
+# College FAQ Chatbot (Simple Dictionary Version)
 
-# Keyword-based chatbot
-def keyword_chatbot(question):
-    question = question.lower()
+keyword_responses = {
+    ("admission",): "Admissions are based on eligibility criteria.",
+    ("fees",): "Please contact the college office for fee details.",
+    ("library",): "The college library is open from 9 AM to 5 PM.",
+    ("department",): "Our department offers various engineering courses.",
+    ("exam",): "Exam schedules are announced by the college."
+}
 
-    if "admission" in question:
-        return "Admissions are based on eligibility criteria."
+intent_responses = {
+    ("hi", "hello", "hey"): "Hello! Welcome to the college FAQ chatbot.",
+    ("admission", "enroll", "apply"): "You can apply for admission through the college admission office.",
+    ("fees", "payment", "fee"): "For fee details, contact the college office.",
+    ("library", "books"): "The library provides books and study materials.",
+    ("exam", "test", "paper"): "Exam details are available on the college notice board.",
+    ("bye", "exit"): "Thank you! Goodbye."
+}
 
-    elif "fees" in question:
-        return "Please contact the college office for fee details."
+# Pick which dictionary to use
+bots = {"1": keyword_responses, "2": intent_responses}
 
-    elif "library" in question:
-        return "The college library is open from 9 AM to 5 PM."
-
-    elif "department" in question:
-        return "Our department offers various engineering courses."
-
-    elif "exam" in question:
-        return "Exam schedules are announced by the college."
-
-    else:
-        return "Sorry, I don't know the answer."
-
-# Intent-based chatbot
-def intent_chatbot(question):
-    question = question.lower()
-
-    if any(word in question for word in ["hi", "hello", "hey"]):
-        return "Hello! Welcome to the college FAQ chatbot."
-
-    elif any(word in question for word in ["admission", "enroll", "apply"]):
-        return "You can apply for admission through the college admission office."
-
-    elif any(word in question for word in ["fees", "payment", "fee"]):
-        return "For fee details, contact the college office."
-
-    elif any(word in question for word in ["library", "books"]):
-        return "The library provides books and study materials."
-
-    elif any(word in question for word in ["exam", "test", "paper"]):
-        return "Exam details are available on the college notice board."
-
-    elif any(word in question for word in ["bye", "exit"]):
-        return "Thank you! Goodbye."
-
-    else:
-        return "Sorry, I couldn't understand your question."
-
-# Main program
 print("COLLEGE FAQ CHATBOT")
 print("1. Keyword Based")
 print("2. Intent Based")
-
 choice = input("Choose chatbot: ")
 
-while True:
-    question = input("\nYou: ")
+selected_bot = bots.get(choice)
 
-    if question.lower() == "exit":
-        print("Chatbot: Goodbye!")
-        break
+if not selected_bot:
+    print("Invalid choice!")
+else:
+    while True:
+        question = input("\nYou: ").lower()
 
-    if choice == "1":
-        print("Chatbot:", keyword_chatbot(question))
+        if question == "exit":
+            print("Chatbot: Goodbye!")
+            break
 
-    elif choice == "2":
-        print("Chatbot:", intent_chatbot(question))
+        # Find matching answer
+        reply = "Sorry, I don't know the answer."
+        for keywords, answer in selected_bot.items():
+            if any(word in question for word in keywords):
+                reply = answer
+                break
 
-    else:
-        print("Invalid choice!")
-        break
+        print("Chatbot:", reply)
