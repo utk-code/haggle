@@ -36,10 +36,10 @@ print("\nCluster Counts:")
 print(data['Cluster'].value_counts())
 
 # Visualize clusters
-plt.scatter(X_scaled[:, 0], X_scaled[:, 1],
-            c=kmeans.labels_, cmap='viridis')
-
+plt.figure(figsize=(8, 6))
+plt.scatter(X_scaled[:, 0], X_scaled[:, 1], c=kmeans.labels_, cmap='viridis')
 plt.xlabel('Sepal Length')
 plt.ylabel('Sepal Width')
 plt.title('K-Means Clustering on Iris Dataset')
-plt.show()
+plt.tight_layout()
+plt.show(block=True)
