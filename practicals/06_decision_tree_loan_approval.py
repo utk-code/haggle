@@ -4,7 +4,7 @@ from sklearn.tree import DecisionTreeClassifier
 from sklearn.metrics import *
 
 data = pd.read_csv("train.csv")
-X = data.drop(columns=["Loan_ID", "Loan_Status"])
+X = data.drop(columns=["Loan_Status"])
 X = pd.get_dummies(X).fillna(0)
 y = data["Loan_Status"]
 X_train, X_test, y_train, y_test = train_test_split(
