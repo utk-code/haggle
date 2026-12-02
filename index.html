@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Browse and copy 14 Python Programming Lab practicals for Semester 5, AI &amp; DS.">
+  <meta name="description" content="Kaggle — Browse, copy, and download 14 Python Programming Lab practicals and datasets.">
   <meta name="theme-color" content="#ffffff">
-  <title>Kaggle Datasets</title>
+  <title>Kaggle</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" defer></script>
@@ -13,29 +13,127 @@
 <body>
   <a class="skip" href="#practicals">Skip to practicals</a>
   <header class="topbar">
-    <button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-controls="sidebar">
-      <span aria-hidden="true"></span>
-    </button>
-    <a class="brand" href="#home">
-      <span class="brand-icon" aria-hidden="true">&gt;_</span>
-      <span>Kaggle<span class="brand-extension"> Practicals</span></span>
-    </a>
-    <div class="search">
-      <label class="sr-only" for="search">Search practicals</label>
-      <span class="icon icon-search" aria-hidden="true"></span>
-      <input id="search" type="search" placeholder="Search practicals…" autocomplete="off" disabled>
+    <div class="topbar-brand">
+      <button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-controls="sidebar" aria-expanded="true">
+        <span aria-hidden="true"></span>
+      </button>
+      <a class="brand" href="#home" aria-label="Kaggle home">
+        <svg class="kaggle-wordmark" viewBox="0 0 98 36" width="84" height="31" role="img" aria-label="kaggle">
+          <g fill="none" stroke="currentColor" stroke-width="2.65" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M8 6.5V25M16 13.5L9 19.2M11.6 17.1L17 25"/>
+            <circle cx="27.2" cy="19.3" r="5.5"/>
+            <path d="M32.7 13.8V25"/>
+            <circle cx="43.5" cy="19.3" r="5.5"/>
+            <path d="M49 13.8V25.6C49 29.5 45.7 31.5 41.8 31C40.4 30.8 39.2 30.2 38.4 29.5"/>
+            <circle cx="59.8" cy="19.3" r="5.5"/>
+            <path d="M65.3 13.8V25.6C65.3 29.5 62 31.5 58.1 31C56.7 30.8 55.5 30.2 54.7 29.5"/>
+            <path d="M73 6.5V25"/>
+            <path d="M79.8 19.2H90.8C90.8 15.9 88.4 13.8 85.2 13.8C81.8 13.8 79.5 16.2 79.5 19.4C79.5 22.8 82 25.1 85.5 25.1C87.7 25.1 89.4 24.3 90.4 23"/>
+          </g>
+        </svg>
+      </a>
+    </div>
+    <div class="topbar-search">
+      <div class="search">
+        <label class="sr-only" for="search">Search practicals</label>
+        <svg class="search-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+          <path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 4.99L20.49 19l-4.99-5Zm-6 0A4.5 4.5 0 1 1 14 9.5 4.49 4.49 0 0 1 9.5 14Z" fill="currentColor"/>
+        </svg>
+        <input id="search" type="search" placeholder="Search" autocomplete="off" disabled>
+      </div>
     </div>
   </header>
+
   <aside class="sidebar" id="sidebar">
+    <div class="create-wrap">
+      <a class="create-btn" href="#practicals" data-action="quick-open">
+        <span class="create-plus" aria-hidden="true">+</span>
+        <span class="create-text">Create</span>
+      </a>
+    </div>
     <nav aria-label="Main navigation">
-      <a href="#home"><span class="icon icon-home" aria-hidden="true"></span>Home</a>
-      <a href="#practicals" aria-current="location"><span class="icon icon-code" aria-hidden="true">‹›</span>Practicals</a>
-      <a href="#about"><span class="icon icon-info" aria-hidden="true">i</span>About</a>
+      <a href="#home" data-filter="all" aria-current="location">
+        <svg class="nav-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><ellipse cx="12" cy="12" rx="4" ry="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 9h17M3.5 15h17" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+        <span>Home</span>
+      </a>
+      <a href="#practicals" data-filter="ai">
+        <svg class="nav-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0V4Zm0 2H5v2a3 3 0 0 0 3 3m8-5h3v2a3 3 0 0 1-3 3m-4 2v4m-4 3h8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Competitions</span>
+      </a>
+      <a href="#practicals" data-filter="all">
+        <svg class="nav-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 19h16M6 16V9h3v7m4 0V5h3v11m4 0v-4h-1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Benchmarks</span>
+      </a>
+      <a href="#practicals" data-filter="ai" data-open-id="1">
+        <svg class="nav-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="5" y="7" width="14" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 4v3m-3 4h.01M15 11h.01M9 15h6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <span>Game Arena</span>
+      </a>
+      <a href="#practicals" data-filter="ml" class="has-chevron">
+        <svg class="nav-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="9.5" cy="10.5" r="4.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="14.5" cy="13.5" r="4.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+        <span>Data Hub</span>
+        <span class="nav-chevron down" aria-hidden="true"></span>
+      </a>
+      <a href="#about" class="has-chevron">
+        <svg class="nav-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 7h16M7 12h10M10 17h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <span>More</span>
+        <span class="nav-chevron down" aria-hidden="true"></span>
+      </a>
+      <hr class="nav-divider">
+      <a href="#practicals" data-filter="all" class="has-chevron">
+        <svg class="nav-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M11 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-6M18.5 3.5a2.1 2.1 0 0 1 3 3L12 16l-4 1 1-4 9.5-9.5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Your Work</span>
+        <span class="nav-chevron up" aria-hidden="true"></span>
+      </a>
+      <div class="nav-subhead">
+        <span>Viewed</span>
+        <span class="nav-chevron up" aria-hidden="true"></span>
+      </div>
+      <a href="#practicals" data-open-id="1" class="nav-recent">
+        <span class="recent-badge" aria-hidden="true">Py</span>
+        <span class="recent-label">Python Practicals (14)</span>
+      </a>
     </nav>
   </aside>
 
   <main id="home">
     <div class="content">
+      <section class="focus-section" aria-labelledby="focus-title">
+        <h2 id="focus-title">How to start: Choose a focus for today</h2>
+        <p class="focus-subtitle">Help us make relevant suggestions for you</p>
+        <div class="focus-grid">
+          <button type="button" class="focus-card" data-focus="ai">
+            <span class="focus-banner" aria-hidden="true"></span>
+            <span class="focus-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 4h8v5a4 4 0 0 1-8 0V4Zm0 2H5v2a3 3 0 0 0 3 3m8-5h3v2a3 3 0 0 1-3 3m-4 2v4m-4 3h8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <span class="focus-body">
+              <span class="focus-card-title">Learn to compete on Kaggle</span>
+              <span class="focus-card-desc">Improve and test your skills</span>
+              <span class="focus-card-cta">
+                <span>Get started</span>
+                <span aria-hidden="true">→</span>
+              </span>
+            </span>
+          </button>
+          <button type="button" class="focus-card" data-focus="ml">
+            <span class="focus-banner" aria-hidden="true"></span>
+            <span class="focus-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22"><path d="M2 10l10-5 10 5-10 5-10-5Zm4 2.2V17c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <span class="focus-body">
+              <span class="focus-card-title">Take a short course</span>
+              <span class="focus-card-desc">Our courses are the fastest way to learn data science</span>
+              <span class="focus-card-cta">
+                <span>Get started</span>
+                <span aria-hidden="true">→</span>
+              </span>
+            </span>
+          </button>
+        </div>
+      </section>
+
+      <hr class="section-divider">
+
       <header class="intro">
         <h1>Python Practicals</h1>
         <p>14 practicals for the Python Programming Lab (Semester 5, AI &amp; DS).</p>
@@ -57,7 +155,7 @@
 
       <footer id="about">
         <h2>About this library</h2>
-        <p>14 exercises for the Semester 5 Python Programming Lab. Each dropdown includes a downloadable <code>.py</code> file and a dataset link when the practical uses one.</p>
+        <p>14 exercises for the Semester 5 Python Programming Lab. Each dropdown includes a downloadable <code>.py</code> file and a dataset link and download when the practical uses one.</p>
       </footer>
     </div>
   </main>

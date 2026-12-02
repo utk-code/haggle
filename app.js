@@ -5,6 +5,9 @@ const filters = [...document.querySelectorAll(".filters button")];
 const count = document.querySelector("#result-count");
 const empty = document.querySelector("#empty-state");
 const copyStatus = document.querySelector("#copy-status");
+const navLinks = [...document.querySelectorAll("nav a")];
+const focusCards = [...document.querySelectorAll(".focus-card")];
+const createBtn = document.querySelector(".create-btn");
 let cards = [];
 let category = "all";
 
@@ -142,6 +145,20 @@ function createCard(entry) {
   return { card, entry, searchText };
 }
 
+function setCategory(nextCategory) {
+  category = nextCategory;
+  filters.forEach((button) => {
+    button.setAttribute("aria-pressed", String(button.dataset.category === category));
+  });
+  applyFilters();
+}
+
+function openPracticalById(id) {
+  const target = cards.find(({ entry }) => entry.id === id);
+  if (!target) return;
+  target.card.open = true;
+}
+
 function applyFilters() {
   const query = search.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
   const visible = [];
@@ -161,12 +178,17 @@ function applyFilters() {
   empty.hidden = visible.length !== 0;
 }
 
-function setNavigation() {
-  const selected = window.location.hash || "#practicals";
-  document.querySelectorAll("nav a").forEach((anchor) => {
-    if (anchor.hash === selected) anchor.setAttribute("aria-current", "location");
+function setActiveNav(activeAnchor) {
+  navLinks.forEach((anchor) => {
+    if (anchor === activeAnchor) anchor.setAttribute("aria-current", "location");
     else anchor.removeAttribute("aria-current");
   });
+}
+
+function setNavigation() {
+  const selected = window.location.hash || "#home";
+  const match = navLinks.find((anchor) => anchor.hash === selected);
+  if (match) setActiveNav(match);
 }
 
 function setupMenu() {
@@ -181,8 +203,11 @@ function setupMenu() {
   setExpanded(!mobile.matches);
   mobile.addEventListener("change", ({ matches }) => setExpanded(!matches));
   menu.addEventListener("click", () => setExpanded(sidebar.hidden));
-  sidebar.querySelectorAll("nav a").forEach((anchor) => {
+  sidebar.querySelectorAll("nav a, .create-btn").forEach((anchor) => {
     anchor.addEventListener("click", () => {
+      if (anchor.dataset.filter) setCategory(anchor.dataset.filter);
+      if (anchor.dataset.openId) openPracticalById(Number(anchor.dataset.openId));
+      if (anchor.matches("nav a")) setActiveNav(anchor);
       if (mobile.matches) {
         setExpanded(false);
         menu.focus({ preventScroll: true });
@@ -201,6 +226,16 @@ async function init() {
   setupMenu();
   setNavigation();
   window.addEventListener("hashchange", setNavigation);
+  focusCards.forEach((card) => {
+    card.addEventListener("click", () => {
+      setCategory(card.dataset.focus);
+      document.querySelector("#practicals")?.scrollIntoView({ behavior: "smooth" });
+    });
+  });
+  createBtn?.addEventListener("click", () => {
+    setCategory("all");
+    openPracticalById(1);
+  });
   try {
     const response = await fetch("practicals.json");
     if (!response.ok) throw new Error("Index unavailable");
@@ -210,11 +245,7 @@ async function init() {
     search.addEventListener("input", applyFilters);
     filters.forEach((button) => {
       button.disabled = false;
-      button.addEventListener("click", () => {
-        category = button.dataset.category;
-        filters.forEach((filter) => filter.setAttribute("aria-pressed", String(filter === button)));
-        applyFilters();
-      });
+      button.addEventListener("click", () => setCategory(button.dataset.category));
     });
     applyFilters();
   } catch {
